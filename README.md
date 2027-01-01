@@ -1,19 +1,24 @@
 # Unconditional arithmetic quantum unique ergodicity for arbitrary fixed congruence subgroups of Sp4(Z) and fixed irreducible U(2)-types
 
-**Qian Peng and Peiwei Wu** · v1.1.0 · January 1, 2027
+**Qian Peng and Peiwei Wu** · v1.1.1 · January 1, 2027
 
-This release extends the full-level spherical result to any fixed subgroup
-$\Gamma(N)\subset H\subset\mathrm{Sp}_4(\mathbb Z)$, allowing equality,
-and any fixed irreducible $\mathrm U(2)$ type. The limit is taken as the
-quadratic energy grows. The level, compact type and finite set of excluded
-primes stay fixed.
+Theorem 1 applies to every fixed subgroup
+$\Gamma(N)\subseteq H\subseteq\mathrm{Sp}_4(\mathbb Z)$, including
+nonnormal subgroups, and every fixed irreducible $\mathrm U(2)$-type.
+The quadratic energy tends to infinity. The level, type and finite set
+$\Sigma$ of excluded primes stay fixed, with $\Sigma$ containing all
+prime divisors of $2N$. A type occurring in a holomorphic representation
+is allowed. There is no assertion that holomorphic lowest-weight vectors
+of fixed weight supply such a sequence.
 
-Theorem 1 concerns normalized cuspidal joint eigenvectors, including old
-vectors, non-spherical and holomorphic types, and CAP forms satisfying the
-same hypotheses. It gives a scalar spatial matrix limit and Haar probability
-for the ordered frame trace, including on the Klingen and Siegel walls
-($\lambda=c=1$). It assumes no Ramanujan bound and uses no theorem of
-Ratner. The result does not address growth of holomorphic weight or level.
+The sections are normalized cuspidal joint eigenvectors of $D_2,D_4$
+and of $Z,W_2$ at each prime outside $\Sigma$. Old vectors and CAP and
+endoscopic forms satisfying these hypotheses are included. The spatial
+matrix limit is $I_V\,dm_H/d_\tau$. After averaging over the stabilizer
+of the limiting momentum, the ordered frame trace tends to Haar
+probability even on the Klingen and Siegel walls ($\lambda=c=1$).
+The ordered matrix itself may retain nonscalar polarization. The proof
+assumes no Ramanujan bound and uses no theorem of Ratner.
 
 ## Manuscript
 
@@ -59,8 +64,13 @@ entropy or convergence. Those arguments are in the manuscript.
 
 ## Citation and license
 
-This is an in-place update of [Zenodo concept 25865539](https://doi.org/10.5281/zenodo.25865539).
-The [original v1.0.0 preprint](https://doi.org/10.5281/zenodo.25865540)
-was published on January 1, 2027. Its DOI identifies that earlier release.
-The concept DOI covers all versions. See `CITATION.cff` for the authors
-and release metadata and `LICENSE` for the MIT license.
+The preprint is archived under [Zenodo concept 25865539](https://doi.org/10.5281/zenodo.25865539)
+(first released on January 1, 2027 as [v1.0.0](https://doi.org/10.5281/zenodo.25865540);
+expanded in [v1.1.0](https://doi.org/10.5281/zenodo.25866759); polished in v1.1.1 without
+changing the theorems). The concept DOI covers all versions. See `CITATION.cff` for the authors
+and release metadata. The manuscript is released under CC BY 4.0 and the
+verification code under the MIT license (`LICENSE`).
+
+## Author Contributions / AI Disclosure
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.

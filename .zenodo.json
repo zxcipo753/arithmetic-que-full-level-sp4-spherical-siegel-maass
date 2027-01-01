@@ -1,10 +1,10 @@
 {
-  "title": "Arithmetic quantum unique ergodicity on congruence quotients of Sp_4(R) for arbitrary U(2) types",
+  "title": "Unconditional arithmetic quantum unique ergodicity for arbitrary fixed congruence subgroups of Sp4(Z) and fixed irreducible U(2)-types",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2027-01-01",
-  "version": "1.1.0",
-  "description": "First released on 2027-01-01 (v1.0.0 DOI: 10.5281/zenodo.25865540, original title: 'Arithmetic quantum unique ergodicity for spherical Hecke-Maass cusp forms on Sp_4(Z)'). This v1.1.0 update extends unconditional arithmetic quantum unique ergodicity (lambda = c = 1, without CAP/Ramanujan exclusions or Ratner) to arbitrary fixed congruence subgroups Gamma(N) <= H <= Sp_4(Z) and arbitrary fixed irreducible U(2) K-types (including non-spherical and holomorphic types and singular Klingen/Siegel walls), with standalone deterministic verification checks (verify.py).",
+  "version": "1.1.1",
+  "description": "First released on 2027-01-01 (v1 DOI: 10.5281/zenodo.25865540; original title: 'Arithmetic quantum unique ergodicity for spherical Hecke-Maass cusp forms on Sp_4(Z)'). For any fixed congruence subgroup between Gamma(N) and Sp_4(Z) and any fixed irreducible U(2)-type, normalized cuspidal joint eigenvectors of the quadratic and quartic central operators equidistribute as the quadratic energy tends to infinity. We require the Z and W_2 equations at every prime outside a fixed finite set containing all prime divisors of 2N. Old vectors, CAP forms and endoscopic forms satisfying these hypotheses are included without a Ramanujan bound. Types occurring in holomorphic representations are allowed; we make no existence claim for a sequence of holomorphic lowest-weight vectors at fixed weight. There is no escape of mass. The spatial matrix limit is Haar probability times the normalized identity. After averaging over the stabilizer of the limiting momentum, the ordered frame trace is Haar even on the Klingen and Siegel walls, while the ordered matrix may retain nonscalar polarization. Includes standalone deterministic finite verification checks (verify.py).",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -30,5 +30,20 @@
     "Sp_4",
     "congruence subgroups",
     "K-types"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/arithmetic-que-full-level-sp4-spherical-siegel-maass",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25866759",
+      "relation": "isNewVersionOf",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    }
   ]
 }
