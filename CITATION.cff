@@ -1,9 +1,7 @@
 cff-version: "1.2.0"
-message: "Please cite this release when using the accompanying verification code."
+message: "Please cite the authors and the version of this preprint and verification code that you used."
 type: software
-title: "Arithmetic quantum unique ergodicity for spherical Siegel–Maass cusp forms on Sp₄(ℤ) ∖ Sp₄(ℝ) / U(2)"
-version: "1.0.0"
-date-released: "2027-01-01"
+title: "Unconditional arithmetic quantum unique ergodicity for arbitrary fixed congruence subgroups of Sp4(Z) and fixed irreducible U(2)-types"
 authors:
   - family-names: "Peng"
     given-names: "Qian"
@@ -12,4 +10,10 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
+version: "1.1.0"
+date-released: "2027-01-01"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25865539"
+    description: "Zenodo concept DOI for all versions"
 license: MIT

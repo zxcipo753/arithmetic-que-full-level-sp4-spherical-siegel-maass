@@ -1,48 +1,66 @@
-# Arithmetic quantum unique ergodicity for spherical Siegel–Maass cusp forms
+# Unconditional arithmetic quantum unique ergodicity for arbitrary fixed congruence subgroups of Sp4(Z) and fixed irreducible U(2)-types
 
-Qian Peng and Peiwei Wu · Version 1.0.0 · January 1, 2027
+**Qian Peng and Peiwei Wu** · v1.1.0 · January 1, 2027
 
-The paper treats the full-level quotient
-$\mathrm{Sp}_4(\mathbb{Z})\backslash\mathrm{Sp}_4(\mathbb{R})/\mathrm{U}(2)$.
-For every sequence of normalized spherical cusp forms jointly diagonalizing
-the invariant differential operators and the Hecke algebra, with Laplace
-eigenvalues tending to infinity, the mass measures converge to invariant
-probability. No mass escapes. The ordered frame limits are Haar even on
-the Klingen and Siegel spectral walls, so $\lambda=c=1$.
+This release extends the full-level spherical result to any fixed subgroup
+$\Gamma(N)\subset H\subset\mathrm{Sp}_4(\mathbb Z)$, allowing equality,
+and any fixed irreducible $\mathrm U(2)$ type. The limit is taken as the
+quadratic energy grows. The level, compact type and finite set of excluded
+primes stay fixed.
 
-The theorem includes spherical CAP forms of Saito–Kurokawa type. It imposes
-no bound on the Satake parameters. In particular, the argument for a
-symplectic splitting uses the divergent sum of prime reciprocals.
+Theorem 1 concerns normalized cuspidal joint eigenvectors, including old
+vectors, non-spherical and holomorphic types, and CAP forms satisfying the
+same hypotheses. It gives a scalar spatial matrix limit and Haar probability
+for the ordered frame trace, including on the Klingen and Siegel walls
+($\lambda=c=1$). It assumes no Ramanujan bound and uses no theorem of
+Ratner. The result does not address growth of holomorphic weight or level.
 
-## Reading the paper
+## Manuscript
 
-The complete manuscript and bibliography are in `main.tex`.
+`main.tex` contains the complete article, the appendix on obstructions and
+the bibliography. It uses the standard LaTeX article class, Latin Modern,
+geometry, AMS packages, microtype and hyperref. The references are inline.
+No external figures, data files or bibliography database are needed.
 
-| Sections | Argument |
-| --- | --- |
-| 1–2 | The theorem, Hecke normalizations, and the two gaps that cover the cusp |
-| 3–5 | Parabolic recurrences, radical projections, and uniform tail estimates |
-| 6–7 | Ordered frame probabilities and Hecke equations under conditioning |
-| 8–9 | Flag returns, stable lattices, and the energy in denominator levels |
-| 10–11 | Conditional entropy, stabilizer labels, rationality, and shearing |
-| 12–14 | Parabolic comparisons, the full diagonal group, and both singular walls |
-| Appendix A | Local obstructions and the scope of the argument |
+Sections 1–5 derive the tail estimate from the symplectic equations for
+$Z$ and $W_2$. Sections 6–9 retain the equations on limiting measures and
+exclude rational marks. Sections 10–14 identify the projected probability.
+Section 15 returns to the given cover, describes the possible polarization
+at a fixed momentum and treats scalar isotypic vectors.
 
-## Reproducing the finite checks
+## Run the finite checks
 
-From this directory, run the following command with Python 3.9 or later.
+Use Python 3.8 or later in the directory containing `verify.py`.
 
 ```sh
-python3 -I -B -W error verify.py
+python3 -I -B verify.py
 ```
 
-The script uses only the standard library and requires no input files.
-It checks finite examples of Hecke cosets and paths, character sums,
-recurrences, stable lattices, root brackets, and shears. In Section 5
-it tests the positive weight $w_{p,i}=|c_i|^2p^{+\sigma i}$ and the exact
-cancellation $p^{\sigma(j-i)}p^{-\sigma(j-i)}=1$ for both signs of $j-i$.
-A successful run ends with “Finite checks passed” and exits with status 0.
-The computations cover finite identities only. The analytic estimates and
-measure arguments are proved in the manuscript.
+The verifier uses only the standard library and needs no files or network
+access. It prints a line for each completed test group and exits with status
+zero on success. A failed check raises an exception.
 
-Citation metadata are in `CITATION.cff`. The MIT license is in `LICENSE`.
+| Manuscript | Checks |
+| --- | --- |
+| §§1–4 | Level permutations at ten moduli, parabolic lists at 2, 3 and 5, reciprocal polynomials, central phases and mixed-prime translations |
+| §5 | Input and output heights through eight shifts, the positive exponent and the weighted count of preimages |
+| §§8–9 | Hecke path counts, symbolic even operators, stable lattices and 104 split or nonsplit tests at positive denominator levels |
+| §§12–15 | Shear factorizations, root brackets, all 256 root subsets and 117 compact types |
+
+In §5 the output threshold $Rp^j$ for $B^i$ uses input threshold
+$Rp^{j-i}$. The identity
+$|c_i/c_j|^2 p^{\sigma(i-j)}=w_{p,i}/w_{p,j}$ uses
+$w_{p,i}=|c_i|^2 p^{+\sigma i}$. The verifier checks the cancellation
+for both signs of $j-i$.
+
+Some residue and denominator tests are sampled. The computations do not
+establish universal lattice counts, the analytic estimates, disintegration,
+entropy or convergence. Those arguments are in the manuscript.
+
+## Citation and license
+
+This is an in-place update of [Zenodo concept 25865539](https://doi.org/10.5281/zenodo.25865539).
+The [original v1.0.0 preprint](https://doi.org/10.5281/zenodo.25865540)
+was published on January 1, 2027. Its DOI identifies that earlier release.
+The concept DOI covers all versions. See `CITATION.cff` for the authors
+and release metadata and `LICENSE` for the MIT license.

@@ -7,7 +7,7 @@
 \usepackage[hidelinks]{hyperref}
 
 \hypersetup{
-  pdftitle={Arithmetic quantum unique ergodicity for spherical Siegel--Maass cusp forms on the full-level Siegel modular threefold},
+  pdftitle={Unconditional arithmetic quantum unique ergodicity for arbitrary fixed congruence subgroups of Sp4(Z) and fixed irreducible U(2)-types},
   pdfauthor={Qian Peng and Peiwei Wu}
 }
 \setlength{\emergencystretch}{1.5em}
@@ -21,6 +21,7 @@
 \newcommand{\Si}{\mathrm{S}}
 \newcommand{\frp}{\mathfrak{p}}
 \newcommand{\frg}{\mathfrak{g}}
+\newcommand{\frk}{\mathfrak{k}}
 \newcommand{\frh}{\mathfrak{h}}
 \newcommand{\frs}{\mathfrak{s}}
 \newcommand{\frc}{\mathfrak{c}}
@@ -31,6 +32,8 @@
 \newcommand{\soi}{\mathfrak{so}}
 \newcommand{\cP}{\mathcal{P}}
 \newcommand{\cR}{\mathcal{R}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cL}{\mathcal{L}}
 \newcommand{\tp}{\mathsf{T}}
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\ii}{\mathrm{i}}
@@ -46,98 +49,163 @@
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\Span}{span}
 \DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\GSp}{GSp}
 
-\title{Arithmetic quantum unique ergodicity\\
-for spherical Siegel--Maass cusp forms on\\
-$\mathrm{Sp}_4(\mathbb{Z})\backslash\mathrm{Sp}_4(\mathbb{R})/\mathrm{U}(2)$}
-\author{Qian Peng\thanks{Corresponding author. Email: qianpeng@student.unimelb.edu.au} \and Peiwei Wu}
+\title{Unconditional arithmetic quantum unique ergodicity\\
+for arbitrary fixed congruence subgroups of $\mathrm{Sp}_4(\mathbb{Z})$\\
+and fixed irreducible $\mathrm{U}(2)$-types}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}} \and Peiwei Wu}
 \date{January 1, 2027}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We prove arithmetic quantum unique ergodicity for spherical Siegel--Maass
-cusp forms on the full-level Siegel modular threefold. For every sequence
-of normalized joint eigenfunctions of the invariant differential operators
-and the Hecke algebra with Laplace eigenvalues tending to infinity, the
-mass measures converge to invariant probability. The ordered frame lifts
-have Haar limits even when the joint spectral direction approaches the
-Klingen or Siegel wall. We impose no bounds on the Satake parameters, so
-the assertion includes spherical CAP forms, in particular those of
-Saito--Kurokawa type. We first prove uniform tail estimates for two gaps
-attached to primitive lines and Lagrangians. The argument uses reciprocal
-Hecke recurrences and all levels of the radical projections. We then
-retain the Hecke equations under passage to limits and under conditioning
-on expanding leaf measures. Counts of returns to small flag neighborhoods
-give a conditional entropy bound in both time directions. Shearing and
-rationality reduce the remaining stabilizers to rational marks. For a
-splitting into symplectic planes, the Hecke equations force a divergent
-sum of squared norms over disjoint denominator levels.
+We prove unconditional arithmetic quantum unique ergodicity
+($\lambda=c=1$) for every fixed congruence subgroup
+$\Gamma(N)\subset H\subset\mathrm{Sp}_4(\mathbb{Z})$ and every fixed
+irreducible $K$-type of $\mathrm{U}(2)$, including non-spherical and
+holomorphic types, up to and on the singular Klingen and Siegel walls,
+without CAP exclusions, Ramanujan hypotheses or recourse to Ratner's
+theorems.
+As the quadratic energy tends to infinity, normalized cuspidal joint
+eigenvectors equidistribute on the given quotient. The spatial matrix
+limit is scalar, and the ordered frame trace converges to Haar probability.
+Two symplectic Hecke equations outside a fixed finite set suffice.
+We keep all level labels in one norm and eliminate the undetermined
+sign of the multiplier-$p$ operator. The resulting recurrences control
+both cusp regions. A bound for returns of flags gives positive
+conditional entropy in both time directions. Shearing then reduces
+proper stabilizers to rational subspaces or endomorphisms. For a
+symplectic splitting, identities between paths through adjacent
+denominator levels exclude the remaining obstruction.
 \end{abstract}
 
-\section{The theorem and conventions}\label{sec:theorem}
+\section{Statement and arithmetic conventions}\label{sec:theorem}
 
-Put
+Let
 \[
  G=\mathrm{Sp}_4(\mathbb{R}),\qquad \Gamma=\mathrm{Sp}_4(\mathbb{Z}),\qquad
  K=G\cap\mathrm{O}(4)\simeq\mathrm{U}(2).
 \]
-Let $X=\Gamma\backslash G$ and $Y=X/K$.
-Write $m$ for Haar probability on $X$ and $m_Y$ for its projection.
-We identify functions on $Y$ with right $K$-invariant functions on $X$.
+Fix $N\ge 1$ and any subgroup
+\[
+ \Gamma(N)=\ker\bigl(\Gamma\longrightarrow
+       \mathrm{Sp}_4(\mathbb{Z}/N\mathbb{Z})\bigr)\subset H\subset\Gamma .
+\]
+Both inclusions allow equality. For example, the Siegel subgroup
+$\Gamma_0(N)$ is defined by vanishing of the lower left block modulo $N$.
+Write $X_H=H\backslash G$, $Y_H=X_H/K$ and $X=\Gamma\backslash G$.
+Write $m_H,m$ for Haar probabilities on the two frame spaces and
+$\bar m_H,\bar m$ for their projections to the bases. The frame spaces
+are smooth even when a base has finite isotropy.
 
 \begin{theorem}\label{thm:que}
-Let $(\psi_n)$ be a sequence of smooth spherical cusp forms on $X$,
-each of norm one and a simultaneous eigenfunction of the invariant
-differential operators on $Y$ and the full-level Hecke algebra. Suppose
-their positive Laplace eigenvalues tend to infinity. Then for every
-bounded continuous $f$ on $Y$,
+Fix an irreducible complex unitary representation $\tau$ of $K$ on $V$,
+of dimension $d_\tau$, and a finite set $\Sigma$ of primes containing
+all prime divisors of $2N$. Let $f$ run through a sequence of smooth
+sections on $X_H$ satisfying
 \[
- \lim_{n\to\infty}\int_Y f|\psi_n|^2\dd m_Y=\int_Y f\dd m_Y .
+ f(gk)=\tau(k)^{-1}f(g),\qquad \int_{X_H}\|f\|^2\dd m_H=1.
 \]
-For every limiting joint spectral direction the ordered frame lift
-of \secnum{sec:packets} converges to $m$ along that subsequence.
-This holds on both singular walls as well as in the regular chamber.
-In particular, the surviving mass $\lambda$ and the Haar coefficient $c$
-of each limit satisfy $\lambda=c=1$.
+Assume the following conditions.
+\begin{enumerate}
+\item The constant term at every proper rational parabolic vanishes.
+\item The sections are joint eigenvectors of the quadratic and quartic
+central operators of \secnum{sec:energy}, with quadratic energy
+$E\to+\infty$.
+\item For each $p\notin\Sigma$ they are eigenvectors of the two
+unramified symplectic Hecke operators $Z$ and $W_2$ of
+\secnum{sec:even}. In particular, joint eigenvectors of the full
+unramified Hecke algebra at these primes qualify.
+\end{enumerate}
+Then, against bounded continuous tests,
+\begin{equation}
+ ff^*\dd m_H\ \longrightarrow\ \frac{I_V}{d_\tau}\dd m_H
+ \quad\text{on }X_H,\qquad
+ \|f\|^2\dd\bar m_H\ \longrightarrow\ \dd\bar m_H
+ \quad\text{on }Y_H .
+ \tag{1.1}\label{eq:spatial}
+\end{equation}
+The first convergence is entrywise, with $*$ denoting Hermitian
+transpose. The scalar conclusion holds for arbitrary normalized
+joint vectors in a fixed right isotypic space, including linear
+combinations across copies.
+
+For any limiting ordered momentum $\Lambda$, all limits of the
+positive matrix packets of \secnum{sec:packets} have the form
+\begin{equation}
+ \begin{gathered}
+ \dd\rho(g,\xi)=\dd m_H(g)\dd P(\xi),\qquad
+ \dd P(\xi)=\tau(k)B\tau(k)^*\dd\omega(\xi),\quad \xi=k\Lambda k^{-1},\\
+ B\ge 0,\quad \tr B=1,\quad B\tau(l)=\tau(l)B\quad(l\in K_0).
+ \end{gathered}
+ \tag{1.2}\label{eq:polarization}
+\end{equation}
+Here $K_0$ centralizes $\Lambda$ in $K$ and $\omega$ is the invariant
+probability on its $K$-orbit. With the unresolved stabilizer averaged
+uniformly, the ordered frame trace converges to $m_H$, including at
+both singular walls. The surviving mass and its Haar proportion
+satisfy $\lambda=c=1$.
 \end{theorem}
 
-Here $\lambda$ is the total mass of the vague limit and $c$ is the
-largest coefficient for which subtraction of $c\,m$ leaves a positive
-measure on frames. At finite places we use just the two eigenvector
-equations below at every odd prime outside a fixed finite set. No size,
-separation or multiplicity hypothesis on the Satake parameters is needed.
-The result applies to endoscopic forms and to CAP forms, including
-Saito--Kurokawa forms, whenever they satisfy the spherical cuspidal
-hypotheses. It also applies to the subfamily obtained by excluding both
-classes. The proof uses neither the generalized Riemann hypothesis (GRH)
-nor the Ramanujan conjecture.
+More explicitly, $\lambda$ is the mass of a vague trace limit, and
+$c$ is the largest Haar coefficient in its normalization to a
+probability when $\lambda>0$. Old vectors and new vectors are treated
+alike. The statement includes endoscopic forms and CAP forms, in
+particular Saito--Kurokawa forms, whenever the hypotheses hold.
+It imposes no condition on local roots, genericity or distance from
+a wall. A fixed holomorphic $K$-type is allowed. The parameter tending
+to infinity is the real energy, with both the level and the weight
+fixed. The assertion makes no existence claim for sequences of a
+given type.
 
-\paragraph{Background and proof.}
-The question goes back to Rudnick and Sarnak \cite{RS}. For arithmetic
+\paragraph{Background and scope.}
+The quantum unique ergodicity (QUE) conjecture goes back to Rudnick
+and Sarnak \cite{RS}. For arithmetic
 surfaces, see Lindenstrauss \cite{Lin}, Soundararajan \cite{Sou} and
 Brooks and Lindenstrauss \cite{BL}. Higher-rank lifts and Hecke entropy
 estimates are developed in \cite{SV1,Sil,SV2,ST}. For diagonal actions
-see \cite{EKL,EL}, and for the rank-two Siegel modular space and
-related equidistribution or $L$-value results for holomorphic Siegel
-cusp forms and Saito--Kurokawa lifts see Blomer and Pohl \cite{BP},
-Kim, Wakatsuki and Yamauchi \cite{KWY}, J\"a\"asaari, Lester and Saha
-\cite{JLS}, and Kuga and Tsuzuki \cite{KT}. We adapt some arguments
-about packets, conditionals and averages from our companion paper
-\cite{PW}.
-The proof here is self-contained apart from basic analysis, linear
-algebra and measure theory. We use no conclusion from the companion
-paper and invoke neither Ratner's measure classification \cite{Rat}
-nor a classification theorem of Vogan.
+see \cite{EKL,EL}. Blomer and Pohl \cite{BP} study sup norms on the
+rank-two Siegel modular space. For related equidistribution and
+$L$-value results see Kim, Wakatsuki and Yamauchi \cite{KWY},
+J\"a\"asaari, Lester and Saha \cite{JLS}, and Kuga and Tsuzuki \cite{KT}.
+The full-level spherical case is the subject of our earlier version
+\cite{PWSp4}. Our work on the full-level split $\SL_3$ quotient
+\cite{PW} and its extension to congruence quotients and fixed
+$\mathrm{SO}(3)$ types \cite{PWtypes} develop related packet arguments.
 
-Sections~\ref{sec:marks}--\ref{sec:tails} prove a uniform estimate in
-two cusp regions. Sections~\ref{sec:packets} and~\ref{sec:lifts}
-construct the frame limit and retain the Hecke equations.
-Sections~\ref{sec:paths} and~\ref{sec:split} bound flag concentration
-and exclude rational splittings. Sections~\ref{sec:entropy}--\ref{sec:walls}
-use conditional entropy and shearing to determine the stabilizer of the
-limit. Appendix~\ref{sec:appendix} explains several obstructions to simpler estimates.
+Thorner \cite{Thorner} relates effective QUE for $\GL_2$
+Hecke--Maass newforms to Landau--Siegel zeros. Humphries and Thorner
+\cite{HT} study arithmetic quantum ergodicity with varying level and
+Laplace eigenvalue, as well as restrictions to the modular surface.
+Guo and Peng \cite{GP} study local uniform convergence of pushforward
+densities in the level aspect. Brumley, Marshall, Matz and Peterson
+\cite{BMP26} study quantum ergodicity on average in spectral windows
+along Benjamini--Schramm convergent sequences of compact quotients.
+Here the test space is $X_H$ or $Y_H$ itself and the conclusion holds
+for every sequence in Theorem~\ref{thm:que}. No rate uniform in the
+level is claimed. The proof does not use a hypothesis on $L$-functions,
+automorphic classification, a previous QUE theorem or Ratner's
+measure classification \cite{Rat}.
+
+\paragraph{Plan of the proof.}
+An eigenvalue for a multiplier-$p$ correspondence need not be part
+of the symplectic data. We retain its square throughout.
+Sections~\ref{sec:marks}--\ref{sec:tails} use a polynomial independent
+of the missing sign to prove tightness before passage to a limit.
+Sections~\ref{sec:packets} and~\ref{sec:lifts} construct matrix
+packets and retain the Hecke equations upon conditioning on shared
+labels. Sections~\ref{sec:paths} and~\ref{sec:split} bound returns
+to small flag neighborhoods and exclude rational splittings.
+The local path counts at the start of \secnum{sec:paths} are independent
+of passage to the limit and will also be used earlier.
+Sections~\ref{sec:entropy}--\ref{sec:walls} identify Haar probability
+on $X$ by conditional entropy, shearing and rationality.
+Section~\ref{sec:return} recovers the law on $X_H$ and the compact
+representation. Appendix~\ref{sec:appendix} discusses the obstructions
+behind these steps.
 
 \paragraph{Measure conventions.}
 We work with Borel maps into standard Borel spaces, modulo null sets,
@@ -155,8 +223,66 @@ probability preserving map almost every point of each measurable set
 returns infinitely often, since the nonreturning part has disjoint
 forward translates. Apply this to a countable base for pointwise
 recurrence in separable metric models.
+Left and right Haar measures on $G$ agree since the adjoint action
+preserves the nondegenerate trace pairing and has absolute determinant
+one.
 
-\paragraph{Lattice conventions and the two Hecke sums.}
+\subsection{Energy and regularity}\label{sec:energy}
+
+Write $J=\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$,
+$X^\sharp=J^{-1}X^\tp J$ and
+$\frg=\{X:X^\sharp=-X\}$. This Lie algebra is closed under transpose.
+Its symmetric and skew subspaces $\frp,\frk$ have Frobenius
+orthonormal bases $\mathcal S,\mathcal Z$. Use Lebesgue measure in
+these coordinates. The trace pairing identifies $\frg$ with its dual
+by changing sign on $\frk$. Put
+$R_v f(g)=\left.\frac{d}{dt}\right|_{0}f(g\exp(tv))$.
+For $j=2,4$ take $p_j(\xi)=\tr(\xi^j)$, replace each linear factor
+$\tr(\xi v)$ by $-\ii R_v$ and symmetrize the factors. Linearity on
+symmetric tensors makes the resulting $D_j$ independent of the
+expression for $p_j$. Differentiating conjugation invariance shows
+that $D_j$ commutes with every $R_v$. Reversal of symmetrized products
+gives formal self-adjointness. In particular
+\[
+ D_2=-\sum_{S\in\mathcal S}R_S^2+\sum_{Z\in\mathcal Z}R_Z^2,\qquad
+ D_2 f=E f,\qquad D_4 f=E_4 f .
+\]
+These are the joint Maass equations in our convention. On spherical
+functions the horizontal symbols on $G/K$ are the indicated power
+sums. By irreducibility the compact Casimir
+$-\sum_{Z\in\mathcal Z} R_Z^2$ acts by a fixed $\kappa\ge0$.
+Thus the full elliptic sum $\mathcal D=-\sum_{v\in\mathcal S\cup\mathcal Z}R_v^2$
+acts by $E+2\kappa$. On a fixed type divergence of Laplace energy is
+equivalent to $E\to+\infty$.
+
+For a smooth $u$ with $u,\mathcal D u\in L^2$, integration against
+$\chi^2u$ and absorption of the mixed term give
+\[
+ \sum_v\|\chi R_v u\|_2^2
+ \le 2\|u\|_2\|\mathcal D u\|_2+C\sum_v\|(R_v\chi)u\|_2^2
+\]
+for compactly supported cutoffs $0\le\chi\le1$.
+Use cutoffs equal to one on increasing distance balls in the quotient
+of the left-invariant metric, with first derivatives tending uniformly
+to zero. Bounded-length paths lift with matrix and inverse norms
+bounded exponentially in the length by the differential inequality
+along the path. Closed balls are therefore compact. Lipschitz radial
+cutoffs suffice by local smoothing. Passage to the limit gives finite
+energy and then the exact integral identity. Thus $E$ is real and
+$\|\nabla f\|_2^2=E+2\kappa$.
+
+All ordered right derivatives of $f$ lie in $L^2$. Induct on word
+length. The operator $D_2$ commutes with the word. Moving compact
+derivatives through a word of length $r$ by brackets and using
+equivariance at the right end gives combinations of length-$r$
+words with constant matrix coefficients. Thus the full elliptic
+sum on each word is in $L^2$ and the preceding estimate gives the
+next order. Integrating by parts one derivative at a time with the
+same cutoffs proves that $E_4$ is real. This argument applies as well
+to a fixed finite orthogonal sum of equal compact types.
+
+\subsection{Integral representatives and the even equations}\label{sec:even}
+
 Use columns in the order $e_1,e_2,f_1,f_2$, with alternating form
 $\langle e_i,f_j\rangle=\delta_{ij}$ and the two coordinate planes
 isotropic. The lattice $\Lambda=g^{-1}\mathbb{Z}^4$ is self-dual. Euclidean
@@ -165,17 +291,21 @@ Write $\ell=\ell(\Gamma g)$ for its shortest nonzero length. A rational
 similitude $r$ of positive multiplier $m(r)$ acts on the left after
 division by $\sqrt{m(r)}$. Its symplectic adjoint is
 $r^\sharp=m(r)r^{-1}$. We suppress positive scalars in composing actions.
-For integral matrices modulo left $\Gamma$, let
+Write $[r]=r/\sqrt{m(r)}$. At each good prime $p$, meaning
+$p\notin\Sigma$, define three weighted lists of integral matrices
+modulo left $\Gamma$ by
 \[
- \begin{aligned}
- TF(g)&=p^{-3/2}\sum_{m(r)=p} F(rg),\\
- ZF(g)&=p^{-2}\sum_{\substack{m(r)=p^2\\
-                   \text{divisors }1,p,p,p^2}}F(rg).
- \end{aligned}
+\begin{array}{c|c|c|c}
+ \text{list}&\text{multiplier}&\text{elementary divisors}&
+       \text{weight per term}\\ \hline
+ T   &p   &1,1,p,p     &p^{-3/2}\\
+ Z   &p^2 &1,p,p,p^2   &p^{-2}\\
+ W_2 &p^2 &1,1,p^2,p^2 &p^{-3}
+\end{array}
 \]
-The elementary divisors for $T$ are $1,1,p,p$. The second sum fixes our
-convention for $T_1(p^2)$. Denote the real eigenvalues by $t=t_p$ and
-$z=z_p$.
+A term acts by pullback along left multiplication by $[r]$, with the
+level action described below. The second row fixes our convention
+for $T_1(p^2)$. Only the last two rows are imposed on $X_H$.
 
 At a fixed multiplier the unscaled target lattices $r^\sharp\mathbb{Z}^4$
 are exactly the sublattices $M$ of the prescribed divisors satisfying
@@ -195,11 +325,196 @@ show that $L\cap M$ is the inverse image of $l^\perp$. Conversely,
 adjoin to this intersection a lift of a fixed generator of $l$ divided
 by $p$. The pairing is integral by construction and unimodular by
 index. There are $p$ choices modulo the intersection, giving degree
-$pd$. Both correspondences reverse by $\sharp$. Their projections
+$pd$. Both $T$ and $Z$ reverse by $\sharp$. Their projections
 are finite coverings locally preserving Haar measure, as one sees by
 following the lattices in a local frame or by using the common finite
 index subgroup, which contains a principal congruence subgroup.
 Consequently the operators are self-adjoint.
+
+For $Z$ and $W_2$, use representatives with $[r]=r/p$ congruent to
+$I$ modulo $N$ on the principal cover. Rational reduction always uses
+denominators prime to $N$. Descend these sums to $X_H$. Write $z=z_p$
+and $\omega_2$ for their respective eigenvalues and put
+\begin{equation}
+ u=u_p=\omega_2+(1+p^{-1})z+d p^{-3},\qquad
+ s=s_p=z+1+p^{-2}.
+ \tag{1.3}\label{eq:us}
+\end{equation}
+We will realize $u$ as an eigenvalue of $T^2$ on an enlarged space.
+
+To justify the representatives, reduction
+$\Gamma\to\mathrm{Sp}_4(\mathbb{Z}/M\mathbb{Z})$ is onto for every
+$M$. Over a prime power ring use transvections
+$x\mapsto x+c\langle v,x\rangle v$. If primitive $x,y$ pair by a unit,
+take $v=y-x$ and choose $c$ by inversion to send $x$ to $y$. Otherwise
+go through a vector paired by units with both, found off two proper
+hyperplanes in the residue field, also at $2$. Once the first vector
+is fixed, match two partners of pairing one in the same fashion.
+Their difference is perpendicular to the fixed vector, and for a
+nonunit pairing one may use the target partner plus the fixed vector
+as intermediate partner. Continue on the orthogonal symplectic
+complement. All transvections lift with integral parameters, and the
+Chinese remainder theorem separates prime powers.
+
+Thus every full-level class of either even type has such a representative,
+unique modulo left $\Gamma(N)$. The symplectic elementary divisors in
+\secnum{sec:paths} put the lattices of a given type into one local
+normal form. They are determined modulo $p^2$, and the lifts at $p^2$
+can be prescribed to be trivial at $N$. Hence right $\Gamma(N)$ acts
+transitively on each list, giving the indicated unramified double
+cosets. A right change by $H$ changes the reduction by an element
+absorbed on the left by $H$. Conversely, two normalized representatives
+equivalent under left $H$ are already equivalent under left $\Gamma(N)$.
+Thus the descended sums have the same sheets. Reversal by adjunction
+preserves the lists and their level condition, giving real eigenvalues.
+For $N=1$ use trivial residue groups throughout.
+
+\subsection{A common norm for the level labels}\label{sec:level}
+
+Let $R_N=\mathbb{Z}/N\mathbb{Z}$, $L=\mathrm{Sp}_4(R_N)$ and
+$L'=\GSp_4(R_N)$ with unit multipliers. For $r\in L$ choose a lift
+$\gamma_r\in\Gamma$. The level vector with entries $f(\gamma_r g)$
+uses the average squared norm over $L$. Its squared norm is precisely
+the density on $X$ of the projection of $\|f\|^2\dd m_H$, since each
+sheet occurs equally often. To allow multiplier-$p$ steps, enlarge
+the label set to
+\[
+ (r,\varepsilon)\in L'\times\{0,1\}^{R_N^\times}.
+\]
+Extend the vector $F$ by zero outside $r\in L$, $\varepsilon=0$.
+Use the sum of squared norms divided by $|L|$ on this enlarged space.
+The normalization on $X$ is unchanged. At $N=1$ omit the enlargement.
+
+Let $\Delta$ consist of the $[a]$ for positive rational similitudes
+$a$ invertible over $\mathbb{Z}[1/p:p\notin\Sigma]$ with multiplier
+a positive unit there. This countable group contains $\Gamma$.
+Write
+\[
+ (S_a v)(r,\varepsilon)=v(r\bar a^{-1},\varepsilon),\qquad
+ S_a S_b=S_{ba}.
+\]
+For each $j\in R_N^\times$, define $C_j$ by evaluating $v$ at the label
+obtained by flipping bit $j$ and, if its old value was one, replacing
+$r$ by $rj^{-1}$. Then $C_j^2=S_{jI}$. These permutations commute
+with each other and with all $S_a$. Put
+\[
+ P_a=S_a\prod_{p\notin\Sigma} C_{\bar p}^{-\ord_p m(a)},\qquad
+ L_{[a]}F(g)=P_a F([a]g).
+\]
+Only finitely many exponents are nonzero. For a positive scalar
+unit $c$, $P_{cI}=I$ by the square identity. Two allowed representatives
+for a normalized element differ by such a scalar, so we can write
+$P_{[a]}=P_a$. The operators on labels are unitary and satisfy
+\[
+ P_aP_b=P_{ba},\qquad L_{[a]}L_{[b]}=L_{[ba]}.
+\]
+For $\gamma\in\Gamma$, $L_\gamma F=F$ since $F(\gamma g)_r$
+equals $F(g)_{r\bar\gamma}$ on the support. For a rational symplectic
+representative, $P_a=S_a$. The square roots $C_j$ implement central
+translations independently of any choice of spectral signs.
+
+A sum over left $\Gamma$ representatives now means the weighted sum
+of these pullbacks. The equivariance just proved makes it independent
+of representatives. Right multiplication of a list by $\Gamma$
+permutes its left classes, so the output is equivariant. For a
+symplectic list trivial at $N$ on the principal cover the vector
+formula at $(r,0)$, $r\in L$, uses terms
+\begin{equation}
+ F(ag)_{r\bar a^{-1},0},
+ \tag{1.4}\label{eq:labelterm}
+\end{equation}
+where $a$ is a normalized rational symplectic matrix in an arbitrary
+full-level list. Indeed apply the principal sum at $\gamma_r g$
+and return to that list. The reduction of the left change of basis
+is $r\bar a^{-1}$. Off the support all terms vanish. This proves
+both eigen-equations on the enlarged vector, including its zero
+components.
+
+Reversal is adjunction by unitarity and Haar change of sheets.
+The label permutation of a path depends only on its product,
+so full-level multiplication rules hold. In particular the count
+\eqref{eq:squares} below yields
+\[
+ T^2F=uF,\qquad ZF=zF,\qquad u\ge 0.
+\]
+These identities hold independently at each good prime.
+
+One can also use a similitude convention on a parabolic level.
+For a prescribed marking $M$ of multiplier $p$ normalizing the
+reduction of $H$, replace the label in \eqref{eq:labelterm} by
+$M r\bar a^{-1}$ with $a$ now integral of multiplier $p$ and
+argument $[a]g$. Reversal uses $pM^{-1}$. Both products with the
+reverse have marking $pI$ at multiplier $p^2$, hence give our $T^2$.
+This proves normality. An eigenvector of this marked operator and
+of $Z$ therefore satisfies the even equations. The marking
+$\diag(pI_2,I_2)$ normalizes the Siegel level. For general $H$
+the scalar even markings descend without any choice of normalizer.
+No inverse label or local eigenvalue is needed at a prime in $\Sigma$.
+
+\subsection{Compact types and Fourier coefficients}\label{sec:types}
+
+Every irreducible $\mathrm{U}(2)$ type has the form
+\[
+ \tau=\Sym^m(\mathbb{C}^2)\otimes\det^b,\qquad
+ m\in\mathbb{Z}_{\ge0},\quad b\in\mathbb{Z}.
+\]
+Indeed diagonal circles have integral weights by simultaneous
+diagonalization and periodicity. In the complexified derived algebra
+put $e=E_{12}$, $f_-=E_{21}$ and $h_0=[e,f_-]$. For a highest
+weight vector $v$ of weight $(a,b)$,
+\[
+ e f_-^i v=i(a-b-i+1)f_-^{i-1}v .
+\]
+The first zero in the chain gives $m=a-b\ge0$. Connectedness and
+irreducibility show that the chain spans the representation and
+identify it with the displayed model. Differentiability follows
+by integrating against smooth approximate identities whose images
+consist of smooth vectors and eventually span. The weights are
+$(m-i+b,i+b)$ for $0\le i\le m$. If $-I\in H$, odd $m$ forces the
+section to vanish.
+
+For any right coefficient vector $v$, rotation detects all directions
+when $v\ne0$. With probability Haar measure on $K$,
+\begin{equation}
+ \int_K |w^*\tau(k)^{-1}v|^2\dd k
+     =\frac{\|w\|^2\|v\|^2}{d_\tau}.
+ \tag{1.5}\label{eq:schur}
+\end{equation}
+Indeed the averaged rank-one matrix commutes with the action and its
+trace determines the scalar. We next explain why the Fourier order
+must be allowed to vary.
+
+On the principal cover expand along the Siegel radical
+$n(X)=\left(\begin{smallmatrix}I&X\\0&I\end{smallmatrix}\right)$,
+$X=X^\tp$, with characters $\exp(2\pi\ii\tr(YX)/N)$. Here $Y$ is
+symmetric with integral diagonal and $2Y_{12}$ integral. The constant
+term vanishes. Fourier uniqueness gives a nonzero coefficient at
+some frame for a nonzero section. Nonsingular $Y$ leads to the Bessel
+period of \secnum{sec:bessel}. Otherwise choose a nonzero rank-one
+coefficient. Its rational kernel has a primitive integral generator.
+An integral unimodular change of plane basis puts the character in
+the form $\exp(2\pi\ii c X_{22}/N)$, $0\ne c\in\mathbb{Z}$. We may
+change frame and cusp since $\Gamma(N)$ is normal.
+
+The shear $I_2+tE_{12}$ in the plane Levi fixes this character.
+Write $m(A)=\diag(A,A^{-\tp})$. As a function of the left shear the
+coefficient is periodic of period $N$ by conjugation and change of
+variables. Its mean vanishes. Indeed in the upper unipotent group
+$n(X)m(I_2+tE_{12})$ the principal lattice has all four coordinates
+in $N\mathbb{Z}$. Reducing $t$ and then the symmetric entries gives
+a period box with invariant Lebesgue volume. The map to $X_{22}$ is
+a homomorphism whose kernel is the Klingen radical of the first line,
+generated by the shear and the $11,12$ entries. Reduce $X_{22}$ first
+by a left $22$-translation and then use the kernel lattice. The fibers
+are radical quotients translated on the right by the $22$-translation.
+Integration over each gives a cuspidal constant term. Thus a nonzero
+mode in $t$ occurs, giving a Whittaker coefficient nontrivial on both
+simple roots.
+
+Both sorts of coefficient transform on the right as in
+\eqref{eq:schur}. This alternative requires neither a prescribed
+nonzero period nor a global Whittaker model. The estimates below keep
+every nonconstant radical mode, of every rank and central character.
 
 \section{The two marks}\label{sec:marks}
 
@@ -210,7 +525,7 @@ use counting measure over $X$ relative to $m$. We define a gap $D$
 on each of these two marked spaces.
 
 \paragraph{Klingen mark $\Kl$.}
-In the block order $e_1,(e_2,f_2),f_1$ the radical $N$ consists of
+In the block order $e_1,(e_2,f_2),f_1$ the radical $\cN$ consists of
 \[
  n(v,u)=
  \begin{pmatrix}1&v^\tp J&u\\0&I&v\\0&0&1\end{pmatrix},
@@ -224,20 +539,20 @@ Its area is one by symplectic basis completion. Denote its minimum by
 $h$ and put $D=h/l$.
 
 \paragraph{Siegel mark $\Si$.}
-Here $E=\Span(e_1,e_2)$ and $N$ consists of $n(X)$ with identity
+Here $E=\Span(e_1,e_2)$ and $\cN$ consists of $n(X)$ with identity
 diagonal blocks and symmetric upper right block $X$. Denote the
 marked plane lattice by $L$ and the minimum of its Euclidean dual
 in that plane by $b$. Put $D=b^2$. The perfect alternating pairing
 identifies the projection of $\Lambda$ perpendicular to the plane
 with a rotation of that dual.
 
-In both descriptions $N(\mathbb{Z})$ uses integral coordinates. A rotation
+In both descriptions $\cN(\mathbb{Z})$ uses integral coordinates. A rotation
 in $K$ brings a real Lagrangian to $E$ by extending an orthonormal
 plane basis by its complex partners. The remaining matrix preserving
 $E$ factors as $n(X)\diag(B,B^{-\tp})$ by the alternating form.
 Its inverse on $E$ gives the marked basis in rotated coordinates.
 The corresponding line factorization is given below. Both gaps are
-invariant under left $N$ and the integral Levi group.
+invariant under left $\cN$ and the integral Levi group.
 
 \paragraph{Uniqueness and coverage.}
 In $\Kl$ one has $h\le 2$ by plane reduction. A vector outside the
@@ -254,7 +569,7 @@ $|u|/2$, so
 The middle equality follows from area and planar duality. All
 vectors outside the plane have length at least $b$. When $D>10$ the
 vectors of length less than $1$ therefore span exactly the marked
-plane. Each marked region has $|\psi|^2$ integral at most one.
+plane. Each marked region has $\|F\|^2$ integral at most one.
 
 Conversely choose a shortest vector of length $l=\ell$ and lift a
 shortest vector of length $h$ in its $\Kl$ quotient as above. The pair
@@ -284,7 +599,7 @@ quotient and rotation, since the three radical entries scale by
 $l^{-1},l^{-1},l^{-2}$. The reduced area-one plane has finite area
 by integrating $\mathrm{d}x\dd y/y^2$ on $|x|\le 1/2$,
 $y\ge\sqrt{3}/2$ in triangular coordinates. These formulas follow
-by left invariance first on $N$ and then on the Levi, with compact
+by left invariance first on $\cN$ and then on the Levi, with compact
 rotations on the right. For $0<r<1$ the set $\ell\ge r$ is compact
 with injective right exponential charts of radius at least $cr^C$.
 Indeed conjugate two coincident lifts by the polynomially bounded
@@ -294,58 +609,137 @@ of diameter $\varepsilon$ or smaller at the corresponding local
 scales, for $0<\varepsilon<1$. Constants $C$ may change.
 
 \paragraph{Initial decay.}
-For either mark define the continuous tail function
+On each marked space set
 \[
- S(T_0)=\int_{D>T_0}|\psi|^2\dd m_{\mathrm{mark}},\qquad T_0\ge 10 .
+ S(T_0)=\int_{D>T_0}\|F\|^2\dd m_{\mathrm{mark}},\qquad T_0\ge10 .
 \]
-We use $T_0$ or $R$ for a threshold to distinguish it from $T$.
-We claim $S(T_0)=O_\psi(T_0^{-2})$. Over a real Levi and rotation
-section, the nilpotent fiber has uniform measure on
-$N(\mathbb{Z})\backslash N(\mathbb{R})$ by left $N$ invariance. Cuspidality gives
-zero mean on it. For the Poincar\'e inequality, integrate squared
-differences over two copies of the bounded coordinate cube. Join the
-two lifts by coordinate segments and use the one-dimensional integral
-inequality in each coordinate. On this cube coordinate derivatives
-are bounded combinations of derivatives by right multiplication in $N$.
+We claim $S(T_0)=O_{N,f}(T_0^{-2})$. Over a Levi and rotation section
+the fiber $\cN(\mathbb{Z})\backslash\cN(\mathbb{R})$ has normalized
+Haar measure by left invariance. For norms pass to the principal
+radical lattice $\cN(N\mathbb{Z})$, since $\|F\|^2$ is integral-periodic.
+Each component has mean zero there by cuspidality at the conjugate
+parabolic. Normalized averages agree under passage to a finite cover.
+In either radical a cube of side $N$ is a fundamental region, reducing
+the center last in the nonabelian case. Integrating squared differences
+over two copies of the cube, joining points by coordinate segments
+and applying Cauchy--Schwarz gives the squared Poincar\'e inequality.
+On this cube coordinate derivatives are bounded combinations, depending
+on $N$, of derivatives by right multiplication in $\cN$.
 
 At a radical element times a Levi representative times a rotation
 these become right derivatives in $G$ conjugated by the inverse
 Levi and a rotation. In $\Kl$ their coefficients are
-$O(l/h+l^2)=O(1/D)$ on the tail, using $h\le 2$.
+$O_N(l/h+l^2)=O_N(1/D)$ on the tail, using $h\le 2$.
 In $\Si$ a reduced basis gives inverse Levi norm at most $C/b$ on
-the first plane. Its symmetric square costs $O(1/D)$. Local sections
+the first plane. Its symmetric square costs $O_N(1/D)$. Local sections
 suffice, with compact rotation redundancy canceling in integration.
-The squared right derivatives are integrable by sphericality and
-Laplace energy. For the energy identity integrate by parts with
-bounded-gradient distance cutoffs on growing balls, absorb the mixed
-term by Cauchy--Schwarz and pass to the limit. Lipschitz cutoffs
-can be justified by local smoothing. Mark uniqueness bounds the
-resulting integral by the unmarked one. This proves the claim.
-Real scalar Levi dilation of $D$ makes its level sets null, proving
-continuity.
+The sum of squared derivatives is rotation invariant. By uniqueness
+of the mark its integral on the tail costs at most the global energy
+of \secnum{sec:energy}. This proves the claim. Scalar Levi dilation
+makes the level sets of $D$ null, giving continuity of $S$.
+
+\subsection{Bessel periods for nonsingular coefficients}\label{sec:bessel}
+
+We record why a nonsingular coefficient in \secnum{sec:types} gives
+a nonzero period for some character of its connected real stabilizer
+torus modulo the principal integral subgroup. The argument is for one
+form at a time. Its constants do not enter the uniform estimate.
+
+For any right derivative word $R_{\alpha}$ on the principal cover,
+\[
+ \|R_{\alpha}f(g)\|\le C_{\alpha,N,f}(1+\|g\|+\|g^{-1}\|)^C,
+\]
+with exponent independent of the word. Indeed on a small fixed right
+coordinate cube at $g$ the covering multiplicity is bounded by counting
+integral matrices in $g$ times a fixed compact set times $g^{-1}$.
+Each entry is polynomially bounded. Iterating the fundamental theorem
+of calculus and averaging in each coordinate bounds point evaluation
+on the inner cube by finitely many $L^2$ derivative norms. In the
+chart these derivatives are bounded combinations of right words,
+whose global norms are finite by \secnum{sec:energy}. Only the
+multiplicity affects the exponent.
+
+Choose the larger gap obtained from a shortest vector and the shortest
+vector of its quotient. It is at least $\ell^{-2/3}$ for small $\ell$.
+The Levi representative and its inverse have norms polynomial in
+$1/\ell$. For the plane use the two reduced vectors of lengths
+comparable to $\ell,h$, of area $\ell h$ with $h\ge\sqrt{3}\ell/2$.
+Integral reduction only permutes labels. Every right word still has
+mean zero on the bounded principal radical cube by differentiation
+of the cuspidal integrals. Comparing with the mean along the preceding
+coordinate paths bounds its supremum by $C_N/D$ times the largest
+supremum of the next words there. Iterate $j$ times and apply the
+polynomial bound on the reduced cube to the finitely many labels.
+We obtain $C_{j,N,f}\ell^{2j/3-C'}$ with $C'$ independent of $j$.
+Thus $f$ decays faster than every power of $\ell$ as $\ell\to0$.
+
+For nonsingular $Y$ choose $g$ with Siegel coefficient $F_Y(g)\ne0$.
+The function
+\[
+ a\longmapsto F_Y(m(a)g),\qquad
+ a\in T_Y=\{a\in\SL_2(\mathbb{R}):a^\tp Ya=Y\}^{\circ}
+\]
+descends modulo the subgroup with $m(a)\in\Gamma(N)$ by the integral
+change $X\mapsto aXa^\tp$ of determinant one on symmetric matrices.
+For definite $Y$ this quotient is a circle modulo a finite group.
+For indefinite $Y$ clear denominators to get an integral form $Y_0$
+and put $M=JY_0$ with the two-dimensional alternating matrix $J$.
+Then $M^2=dI$, $d=-\det Y_0>0$, and $M^\tp Y+YM=0$.
+The group consists of $\exp(tM/\sqrt d)$, the positive determinant-one
+diagonal in the two eigenlines.
+
+If $d$ is nonsquare, pigeonholing multiples of $\sqrt d$ modulo one
+gives infinitely many positive integer pairs $(a,b)$ with
+$|a-b\sqrt d|\le 1/b$. Their nonzero integer norms $a^2-db^2$ are
+bounded. Pass to a subsequence of common norm $c$ and common residues
+of $a,b$ modulo $|c|$. Divide a larger positive $a+b\sqrt d$ by a
+smaller one in this subsequence. Multiplication by the conjugate and
+division by $c$ give integral coefficients. The quotient has norm one
+and exceeds one. Substitution of $M$ for $\sqrt d$ gives a nonidentity
+integral element in the connected group. A positive power reduces to
+the identity modulo $N$, proving compactness of the quotient.
+In both compact cases Fourier series give a nonzero character integral.
+
+If $d$ is square the eigenlines are rational. The principal subgroup
+in the connected torus is trivial, since its eigenvalues are positive
+rational algebraic units. At either end of the $t$-axis take a fixed
+nonzero integral vector in the expanding eigenline in the top plane.
+Its length after application of $(n(X)m(a)g)^{-1}$ is at most
+$C_g\exp(-|t|)$ uniformly in $X$, since $n(X)$ fixes that plane
+pointwise. The decay just proved gives integrability in $t$.
+Uniqueness of the Fourier transform gives a nonzero integral against
+some $\exp(-\ii\lambda t)$. Otherwise convolution with every Gaussian
+would vanish, contradicting the continuous nonzero value at $t=0$.
+The resulting period vector satisfies \eqref{eq:schur}.
 
 \section{A parabolic calculation}\label{sec:parabolic}
 
 We work in the algebra of finite sums on marked frames, so that
-the same calculation will apply to singular limits. All primes in
-the argument are odd. Let $a=a_p$ be the scalar Levi element
+the same calculation will apply to singular limits. We use only
+good primes. Throughout
+Sections~\ref{sec:parabolic}--\ref{sec:tails}, evaluation at $dg$
+means the pullback $L_d$, including its permutation of labels.
+Consequently changes by the integral marked group and multiplication
+by positive scalar units cancel in the formulas. Let $a=a_p$ be the
+scalar Levi element
 expanding the radical by $(v,u)\mapsto(pv,p^2u)$ in $\Kl$ and by
 $X\mapsto pX$ in $\Si$. Explicitly, the diagonals in the respective
 block orders are $(p,I,p^{-1})$ and $(\sqrt p I,p^{-1/2}I)$.
 In both cases $D(ag)=pD(g)$. Set
 \[
- UF(g)=p^{-d_0/2}F(ag),\qquad B=U^*,\qquad
+ UF(g)=p^{-d_0/2}L_a F(g),\qquad B=U^*,\qquad
  d_0=\begin{cases}4&(\Kl),\\3&(\Si).\end{cases}
 \]
-The index of $aN(\mathbb{Z})a^{-1}$ in $N(\mathbb{Z})$ is $p^{d_0}$. Since $a$
+The index of $a\cN(\mathbb{Z})a^{-1}$ in $\cN(\mathbb{Z})$ is
+$p^{d_0}$. Since $a$
 commutes with the integral Levi, its map on the marked quotient is
 a $p^{d_0}$-sheeted covering. Thus $U$ is an isometry for marked
 Haar measure. Its adjoint is $p^{-d_0/2}$ times the sum at $na^{-1}g$
-over left $N(\mathbb{Z})$ cosets in $a^{-1}N(\mathbb{Z})a$. Consequently
+over left $\cN(\mathbb{Z})$ cosets in $a^{-1}\cN(\mathbb{Z})a$. Consequently
 \[
  BU=I,\qquad U^jB^j=Q_j,
 \]
-where $Q_j$ averages over left $N(\mathbb{Z})$ cosets in $a^{-j}N(\mathbb{Z})a^j$.
+where $Q_j$ averages over left $\cN(\mathbb{Z})$ cosets in $a^{-j}\cN(\mathbb{Z})a^j$.
 These are orthogonal projections even when the integral group is
 not normal in the enlarged group.
 
@@ -376,7 +770,7 @@ one for each kernel line modulo $p$. Put
   \diag(M,M^{-\tp})&(\Si),
  \end{cases}
  & d_1&=\begin{cases}2&(\Kl),\\3&(\Si),\end{cases}\\
- AF(g)&=p^{-1/2}\sum_M p^{-d_1/2}F(r(M)g).
+ AF(g)&=p^{-1/2}\sum_M p^{-d_1/2}L_{[r(M)]}F(g).
  \end{aligned}
 \]
 The radical maps are $(Mv,pu)$ and $MXM^\tp$, of lattice indices
@@ -418,7 +812,7 @@ under conjugation by $r(\adj M)$. The equality $kd_0=2d_1$ gives
 the coefficient.
 
 \paragraph{Parabolic representatives.}
-On a $\Gamma$-invariant function, or a lift carrying a compatible
+On a $\Gamma$-equivariant section, or a lift carrying a compatible
 mark, the two lists are
 \begin{equation}
  \begin{aligned}
@@ -430,8 +824,8 @@ mark, the two lists are
  \end{aligned}
  \tag{3.2}\label{eq:lists}
 \end{equation}
-Here group elements mean evaluation on the left and $X$ runs over
-symmetric residues. On arbitrary marked functions these lists
+Here group elements denote pullbacks and $X$ runs over
+symmetric residues. On arbitrary marked sections these lists
 specify particular operators in $P$. Two representatives in $P$ of
 the same multiplier and left $\Gamma$ coset differ by $\Gamma\cap P$.
 Their Levi cosets and then their left radical translates therefore
@@ -473,8 +867,18 @@ is $pd$. Changes to diagonal divisor coordinates use integral Levi
 transformations on both sides. The two $T$ totals are both $d$.
 This proves \eqref{eq:lists}.
 
-\paragraph{Elimination.}
-Set $s=z+1+p^{-2}$. For a joint eigenfunction $F$,
+The lists also act on arbitrary marked sections by transporting the
+mark by the matrix on each edge. At the reference mark the chosen
+representatives in $P$ fix it. Products have the unmarked counts,
+since two products in $P$ in a given left $\Gamma$ class differ
+by $\Gamma\cap P$. Equivalently, two paths with the same terminal
+lattice give the same transported point after the integral basis
+change. Thus the reversal and shape argument of \secnum{sec:paths}
+gives self-adjointness and commutation of $T,Z$ also on marks.
+
+\paragraph{Eliminating the sign.}
+First let $F$ be a joint eigenvector of $T,Z$ with eigenvalues $t,z$.
+With $s=z+1+p^{-2}$, equations
 \eqref{eq:levi} and \eqref{eq:lists} give
 \[
  \begin{aligned}
@@ -501,17 +905,57 @@ The polynomials are $(1+B)^2(1+B^2-sB)+t^2B^2$ and
 $(1+B^2)(1+B^2-tB)+(s-2)B^2$, respectively. No eigenvalue
 has been divided out.
 
+Assume now only $T^2F=uF$ and $ZF=zF$. At this one prime, when
+$u>0$, form $(F\pm TF/\sqrt u)/2$ in the original Hilbert space
+or on a finite-norm transported mark space. These vectors have
+$T$-eigenvalues $\pm\sqrt u$ when nonzero, and satisfy the same
+$Z$ equation. For $u=0$ self-adjointness gives $TF=0$. The signed
+recurrences also hold upon pulling a base section to a mark.
+The Klingen polynomial is common to both signs. In the Siegel case
+multiply the two polynomials, obtaining
+\[
+ (1+sX^2+X^4)^2-uX^2(1+X^2)^2.
+\]
+By linearity the original section satisfies
+\begin{equation}
+ \begin{gathered}
+ \sum_{i=0}^{8} c_i B^i F=0,\\
+ (c_0,\ldots,c_8)=
+ \begin{cases}
+ (1,2-s,2-2s+u,2-s,1,0,0,0,0)&(\Kl),\\
+ (1,0,2s-u,0,s^2+2-2u,0,2s-u,0,1)&(\Si).
+ \end{cases}
+ \end{gathered}
+ \tag{3.4}\label{eq:evenrec}
+\end{equation}
+
+For either choice of $t$ with $t^2=u$, write the spin polynomial as
+$\prod_r(1-rX)$ with $r=x,x^{-1},y,y^{-1}$. It suffices to take
+$x+x^{-1},y+y^{-1}$ of sum $t$ and product $s-2$. The Klingen factors
+have parameters $xy,x/y,y/x,1/(xy)$. The even Siegel polynomial in
+$X^2$ uses the squared spin parameters. These identities hold with
+multiplicities. All subsequent estimates use \eqref{eq:evenrec}
+on the original section.
+
 \section{Uniform bounds on nonconstant radical modes}\label{sec:modes}
 
 We bound $A$ and $A^*$ absolutely on the orthogonal complement of
 $Q_\infty=\lim_j Q_j$. We use sheetwise translations and orthogonal
 projections, which also apply to the counting Hilbert spaces in
-\secnum{sec:lifts}. For marked Haar measure $Q_\infty$ is the constant
-term on $N$. Indeed the increasing union of enlarged lattices is dense
-in $N(\mathbb{R})$, and invariance on a fiber implies constancy by local
-continuity of translations in $L^2$, or by convolution. Our cuspidal
-input has zero constant term, also after a gap cutoff. In the counting
-model $Q_\infty$ means invariance under all these fractional translations.
+\secnum{sec:lifts}. The strong limit $Q_\infty$ projects onto the
+intersection of the decreasing ranges. On the marked Haar space it
+annihilates the cuspidal input after any finite-norm gap cutoff.
+Indeed vectors in the intersection are invariant under all the
+enlarged fractional lattices with their label action. Translations
+with coordinates in $N$ times the fractional grids reduce to the
+identity at $N$, have multiplier one and hence act trivially on labels.
+Their union is dense in $\cN(\mathbb{R})$ since $p$ is good.
+Local continuity of translations in $L^2$ on lifts, followed by
+convolution, makes each component constant on the principal radical
+fiber. Orthogonality follows from the zero mean in \secnum{sec:marks}
+on that cell. Gap cutoffs commute with every $Q_j$. In the counting
+model of \secnum{sec:lifts} we instead exclude this summand by a
+shift in the gap.
 
 Put
 \[
@@ -531,15 +975,15 @@ The last operator is adjoint to the first.
 \paragraph{Branch projections.}
 Over a fixed marked Levi frame, each of the $p+1$ terms in $A$ before
 the factor $p^{-1/2}$ is invariant under
-$r(M)^{-1}N(\mathbb{Z})r(M)$. Indeed evaluation at $r(M)ng$ equals evaluation
-at $r(M)g$ if $r(M)nr(M)^{-1}$ is integral in the radical. These
-groups lie between $N(\mathbb{Z})$ and $a^{-k}N(\mathbb{Z})a^k$. An average on a
+$r(M)^{-1}\cN(\mathbb{Z})r(M)$. Indeed $L_{[r(M)]n}F=L_{[r(M)]}F$
+if $r(M)nr(M)^{-1}$ is integral in the radical. These groups lie
+between $\cN(\mathbb{Z})$ and $a^{-k}\cN(\mathbb{Z})a^k$. An average on a
 finite orbit is uniform with repetitions from stabilizers, and is the
 orthogonal projection to invariants. The integral Levi permutes the
 labels, so these calculations can be performed before its quotient.
 
 More explicitly, use local sections to choose a measurable fundamental
-set for the discrete Levi action on the $N$-coset base, retaining the
+set for the discrete Levi action on the $\cN$-coset base, retaining the
 rotations in the frame. On a fiber pass to a common finer integral
 radical cover normal in the fractional groups in use and normalize
 its counting measure over the original quotient. Such a subgroup
@@ -604,61 +1048,66 @@ For projections $R_i$ with $\sum_i R_i\le 2I$ and vectors
 $y_i\in\im R_i$, duality gives
 $\|\sum_i y_i\|^2\le 2\sum_i\|y_i\|^2$. The input sum of squares and
 $(p+1)/p\le 2$ now bound each of at most three operator diagonals,
-proving the asserted absolute bound. Gap cutoffs commute with every
-$Q_j$. To bound outputs on $D>R$ first cut off the input below the
-largest possible reach of the branches. Applying \eqref{eq:lists} to
-the lift of $\psi$ gives, with a deliberately enlarged reach,
+proving the asserted absolute bound with all label permutations
+in place. In \eqref{eq:lists} finite translation sums have norm
+bounded by their total absolute weight on the finer cover.
+This bounds $T,Z$ on the complement of $Q_\infty$. Since
+$U,B,A,A^*$ reduce this complement, $T$ preserves it and the
+bound holds for $T^2$ as well.
+
+For output $D>R$ every input of a $T$ or $Z$ branch has gap
+$>R/p^2$. For $BA^2$, $B$ decreases the evaluation gap by a factor
+$p$ and $A$ cannot decrease it. Thus inputs to $T^2$ have gap
+$>R/p^4$. Cut there first, apply the uniform bounds and then use
+the two eigen-equations on the original section to obtain
 \begin{equation}
- (1+|t|+|s|)\sqrt{S(R)}\le C\sqrt{S(R/p^4)}
+ (1+u+|s|)\sqrt{S(R)}\le C\sqrt{S(R/p^4)}
  \qquad (R/p^4\ge 10).
  \tag{4.1}\label{eq:cutoff}
 \end{equation}
-For $BA^2$ use the global bound on the cut input, since the evaluation
-gap decreases by at most $p$ under $B$ and cannot decrease under $A$.
-Finite translation terms have bounded norm by averaging or the triangle
-inequality on the common cover. The same estimate without cutoffs
-holds for a finite-norm marked joint eigenvector with $Q_\infty$ zero.
+The same norm estimate without cutoffs holds on the entire marked
+space for a finite-norm joint vector of $T^2,Z$ annihilated by
+$Q_\infty$.
 
 \section{Weighted shifts for both tails}\label{sec:tails}
 
 The mass can occupy levels already divisible by many of the selected
-primes. We use every level. Fix $\delta=1/100$ and a large positive
-integer $b$ to be chosen below. Set
+primes. We use every level. Fix $\delta=1/100$ and $b=10^6$. Set
 \[
  F_0(R)=R^{-\delta}(1+\log R)^b .
 \]
 If $S$ is nonzero, $S/F_0$ attains a positive maximum on $[10,\infty)$
 by \secnum{sec:marks}. Suppose it occurs at $R$ sufficiently large
-in terms of $b$. Use primes $\sqrt P\le p\le P$, with $P=R^{1/20}$.
+in terms of $b$ and $\Sigma$. Use good primes $\sqrt P\le p\le P$, with $P=R^{1/40}$.
 There are at least $cP/\log P$ such primes for large $P$. Indeed
 $\binom{2n}{n}\ge 4^n/(2n+1)$, and each prime contributes a power at
 most $2n$ by the factorial valuation formula. Take $n=\lfloor P/2\rfloor$
 and discard the primes below $\sqrt P$ and any fixed exceptions.
-Since $R/P^4=R^{4/5}$, maximality and \eqref{eq:cutoff} give
+Since $R/P^8=R^{4/5}$, maximality and \eqref{eq:cutoff} give
 \[
- 1+|t|+|s|\le C\left(\frac{F_0(R/p^4)}{F_0(R)}\right)^{1/2}
+ 1+u+|s|\le C\left(\frac{F_0(R/p^4)}{F_0(R)}\right)^{1/2}
  \le Cp^{2\delta},\qquad |c_i|^2\le Cp^{8\delta}.
 \]
 Here $F_0(R/p^4)/F_0(R)\le p^{4\delta}$ because the logarithmic factor
-decreases. The coefficient bound follows from \eqref{eq:recurrence}
+decreases. The coefficient bound follows from \eqref{eq:evenrec}
 for both marks.
 
 \paragraph{The tangent power.}
 Define
 \[
  \sigma=\delta-\frac{b}{1+\log R},\qquad
- w_{p,i}=|c_i|^2 p^{+\sigma i},\qquad 0\le i\le 4 .
+ w_{p,i}=|c_i|^2 p^{+\sigma i},\qquad 0\le i\le 8 .
 \]
 For large $R$, $0<\sigma<\delta$, so
-$w_{p,i}\le Cp^{8\delta+4\delta}=Cp^{12\delta}$.
-For $0<|d'|\le 4$ integral, put $x=d'\log p/(1+\log R)$.
-Then $1/41\le |x|\le 1/4$ for large $R$. From
+$w_{p,i}\le Cp^{8\delta+8\delta}=Cp^{16\delta}$.
+For integers $d'$ with $1\le |d'|\le 8$, put $x=d'\log p/(1+\log R)$.
+Then $1/81\le |x|\le 1/4$ for large $R$. From
 $\log(1+x)-x\le -x^2/3$ it follows that
 \begin{equation}
  \frac{F_0(Rp^{d'})}{F_0(R)}
  =p^{-\sigma d'}\exp\bigl(b(\log(1+x)-x)\bigr)
  \le p^{-\sigma d'}\exp(-\kappa b),\qquad
- \kappa=\frac{1}{3\cdot 41^2}.
+ \kappa=\frac{1}{3\cdot 81^2}.
  \tag{5.1}\label{eq:tangent}
 \end{equation}
 The identity follows by writing $-\delta d'\log p+bx=-\sigma d'\log p$,
@@ -667,12 +1116,12 @@ so the same bound holds for shifts in either direction.
 Group the primes in dyadic intervals $(L/2,L]$ and simultaneously
 group each $\max(1,w_{p,i})$ in dyadic intervals open on the left,
 using the singleton $\{1\}$ at the bottom. Some group has
-$N\ge cP/(\log P)^7$ members, since each coordinate and the prime
-use $O(\log P)$ bins. For the primes in it take upper endpoints $W_i$
+$n\ge cP/(\log P)^{10}$ members, since the eight variable weights
+and the prime each use $O(\log P)$ bins. Take upper endpoints $W_i$
 with $W_0=1$. Thus
 \[
  w_{p,i}\le W_i\le 2\max(1,w_{p,i}),\qquad
- W_i\le CP^{12\delta}=o(N).
+ W_i\le CP^{16\delta}=o(n).
 \]
 
 \paragraph{Choice of a level.}
@@ -684,17 +1133,17 @@ square integrable on the marked space we first cut below all thresholds
 in use. Cutoffs commute with the projections, and the constant terms
 vanish. Hence $\sum_e M_e(R)=S(R)$. Write
 \[
- b_i(e)=\#\{p:e_p\ge i\},\qquad b_0(e)=N .
+ b_i(e)=\#\{p:e_p\ge i\},\qquad b_0(e)=n .
 \]
 For each $e$ choose $j$ maximizing $W_j b_j(e)$, preferring zero
-in ties. Thus $W_j b_j(e)\ge N$ and $b_j(e)>0$. If $j\ne 0$ then
+in ties. Thus $W_j b_j(e)\ge n$ and $b_j(e)>0$. If $j\ne 0$ then
 $W_j>1$, so the singleton bin convention gives $w_{p,j}\ge W_j/2$
 for every selected $p$. For $j=0$ the weight equals one. In particular
 $c_j$ never vanishes for the chosen index.
 
 \paragraph{Input and output.}
 For each of the $b_j(e)$ primes with $e_p\ge j$, apply
-\eqref{eq:recurrence} at output level $e_p-j$, keeping the other
+\eqref{eq:evenrec} at output level $e_p-j$, keeping the other
 levels unchanged. Restrict the output to $D>Rp^j$. Writing $\chi_L$
 for multiplication by $\one_{\{D>L\}}$, we have
 \[
@@ -710,11 +1159,11 @@ levels. The only input to the $i$-term is therefore
  D>Rp^j/p^i=Rp^{j-i},
 \]
 where $\one_p$ denotes the unit index. The $j$-term sees exactly
-the threshold $R$. All needed gaps exceed $R/P^4$, so this common
+the threshold $R$. All needed gaps exceed $R/P^8$, so this common
 lower cutoff can be inserted before projection. Moving the $j$-term
 to the other side and applying Cauchy--Schwarz gives
 \begin{equation}
- M_e(R)\le 4\sum_{i\ne j}|c_i/c_j|^2
+ M_e(R)\le 8\sum_{i\ne j}|c_i/c_j|^2
              M_{e+(i-j)\one_p}(Rp^{j-i}).
  \tag{5.2}\label{eq:shift}
 \end{equation}
@@ -725,44 +1174,50 @@ and then over $e$.
 For a fixed ordered pair $i,j$, a resulting $e'$ has at most
 $b_i(e')$ possible primes, each determining $e$ uniquely. Only one
 coordinate changed, so $b_i(e')\le b_i(e)+1$. By maximality and
-$W_i\le N\le W_j b_j(e)$,
+$W_i\le n\le W_j b_j(e)$,
 \[
  W_i b_i(e')\le W_i(b_i(e)+1)\le 2W_j b_j(e).
 \]
-The definition of the weights gives the exact ratio
+The input threshold in \eqref{eq:shift} contributes the tangent
+power $p^{\sigma(i-j)}$. The positive exponent in the weight gives
+the exact identities
 \[
+ \left|\frac{c_i}{c_j}\right|^2p^{\sigma(i-j)}
+   =\frac{w_{p,i}}{w_{p,j}},\qquad
  \left|\frac{c_i}{c_j}\right|^2
- =\frac{w_{p,i}}{w_{p,j}}p^{\sigma(j-i)}.
+   =\frac{w_{p,i}}{w_{p,j}}p^{\sigma(j-i)} .
 \]
 For $b_i(e')>0$ the coefficient per preimage in the sum is at most
 \[
- \frac{4}{b_j(e)}\left|\frac{c_i}{c_j}\right|^2
- \le\frac{8W_i}{W_j b_j(e)}p^{\sigma(j-i)}
- \le\frac{16 p^{\sigma(j-i)}}{b_i(e')}.
+ \frac{8}{b_j(e)}\left|\frac{c_i}{c_j}\right|^2
+ \le\frac{16W_i}{W_j b_j(e)}p^{\sigma(j-i)}
+ \le\frac{32 p^{\sigma(j-i)}}{b_i(e')}.
 \]
 Let $p_*$ minimize $p^{j-i}$ among the primes of the group. It is
 the smallest prime if $j>i$ and the largest if $j<i$. Enlarge every
 region for the pair to $D>Rp_*^{j-i}$. Since $p,p_*$ lie in the
 same dyadic interval,
 \[
- p^{\sigma(j-i)}\le 2^{4\delta}p_*^{\sigma(j-i)}.
+ p^{\sigma(j-i)}\le 2^{8\delta}p_*^{\sigma(j-i)}.
 \]
 After summing over the preimages and $e'$ the contribution is bounded
-by $16\cdot 2^{4\delta}p_*^{\sigma(j-i)}S(Rp_*^{j-i})$.
+by $32\cdot 2^{8\delta}p_*^{\sigma(j-i)}S(Rp_*^{j-i})$.
 Maximality at $R$ and \eqref{eq:tangent} with $d'=j-i$ give
 \[
  p_*^{\sigma(j-i)}\frac{S(Rp_*^{j-i})}{S(R)}
  \le p_*^{\sigma(j-i)}p_*^{-\sigma(j-i)}\exp(-\kappa b)
  =\exp(-\kappa b).
 \]
-This cancellation is exact for both signs of $j-i$. There are twenty
-ordered pairs. We obtain
+This cancellation is exact for both signs of $j-i$. There are at most
+$9\cdot8=72$ ordered pairs. We obtain
 \[
- S(R)\le 20\cdot16\cdot 2^{4\delta}\exp(-\kappa b)S(R).
+ S(R)\le 72\cdot32\cdot 2^{8\delta}\exp(-\kappa b)S(R).
 \]
-Choose $b$ so that the multiplier is less than one, for instance
-$b=100000$. This contradicts positivity and bounds the maximizing
-$R$ uniformly. Since $S\le 1$ there, we have proved
+The multiplier is less than one even using
+$\exp(x)\ge x^5/120$ at $x=\kappa b$. This contradicts positivity
+and confines the maximizing $R$ to a bounded interval depending
+only on $\Sigma$. Since $S\le1$ there and $F_0$ has positive
+minimum on that interval, we have proved
 \begin{equation}
  S(R)\le CR^{-\delta}(1+\log R)^b
  \qquad(R\ge 10,\ \text{both marks}).
@@ -774,7 +1229,7 @@ twice this bound. Let $H_1$ and $H_2$ be the largest reciprocals of
 a primitive line length and a primitive Lagrangian area, respectively.
 Plane reduction gives $H_1=1/\ell$ and $H_2\le 2/\ell^2$. Consequently
 \[
- \Pr_\psi\{\max(H_1,H_2)>L\}
+ \Pr_f\{\max(H_1,H_2)>L\}
  \ll L^{-\delta/3}(1+\log L)^b,\qquad L\ge 2.
 \]
 Absorbing the logarithm by halving the exponent gives a polynomial
@@ -783,205 +1238,197 @@ fixed power of $\log^+(1/\ell)$ is uniformly integrable. This argument
 uses neither a bound for the unrestricted count of short marks nor a
 uniform spectral estimate.
 
-\section{Frame probabilities carrying the Hecke equations}\label{sec:packets}
+\section{Positive matrix packets and transport}\label{sec:packets}
 
-Take $h$ to be the inverse square root of the positive Laplace eigenvalue
-in the trace metric. From now on $\frp$ denotes the Euclidean six-space
-of symmetric matrices in $\frg=\spi_4(\mathbb{R})$, with that metric. Take a
-real rotation-invariant smooth bump $b$ of compact support on $\frp$
-with $\int b^2=1$, and set $b_h(v)=h^{-6/4}b(v/\sqrt h)$. Form
+Take $h=E^{-1/2}$ and a real smooth compactly supported
+$\Ad(K)$-invariant function $b$ on $\frg$ with $\int b^2=1$.
+In dimension ten put $b_h(v)=h^{-5/2}b(v/\sqrt h)$ and
 \[
- J_h(g,\xi)=(2\pi h)^{-6/2}\int_{\frp}
-   \exp(-\ii\tr(\xi v)/h)b_h(v)\psi(g\exp v)\dd v .
-\]
-Plancherel and right invariance of $m$ give total squared norm one
-in $\mathrm{d}m(g)\dd\xi$. The spatial marginal differs from
-$|\psi|^2\dd m$ by $o(1)$ on each fixed compactly supported continuous
-base test. Indeed displacements are $O(\sqrt h)$ and the comparison
-on Lipschitz tests costs $O(\sqrt h)$ times their Lipschitz constant.
-Shortest lengths change by factors $\exp(O(\sqrt h))$, so
-\eqref{eq:tail} gives tightness and the logarithmic moment bound.
-Differentiating before Fourier transformation, Plancherel and the
-energy bound for $h$ times the gradient give a bounded $\xi$ second
-moment. Derivatives of $\exp v$ are bounded combinations of right
-derivatives on the support, and $h\|\nabla b_h\|_2=O(\sqrt h)$.
-Thus subsequences admit limiting probabilities. Changing $g$ to $gk$
-conjugates the frame momentum by $k^{-1}$, so the description on the
-cotangent bundle is independent of the frame.
-
-\paragraph{Local symbols.}
-Let $p_j(\xi)=\tr(\xi^j)$ for $j=2,4$. Use $P_2=-h^2\Delta$.
-For $P_4$, contract the symmetric invariant tensor of $p_4$ with the
-fourth covariant derivative multiplied by $(-\ii h)^4$, and take the
-formally self-adjoint part. These invariant differential operators
-have leading symbols $p_j$. Write $e_{j,h}$ for their eigenvalues
-and $\rho_h$ for the packet probability on the cotangent bundle.
-For a compactly supported smooth cotangent test $a$ we will show
-\begin{equation}
  \begin{aligned}
- \int a(p_j-e_{j,h})\dd\rho_h&=O_a(\sqrt h)
-                     &&\text{once } e_{j,h}\text{ are bounded},\\
- \int\{p_j,a\}\dd\rho_h&=\frac{2\operatorname{Im}e_{j,h}}{h}
-                            \int a\dd\rho_h+O_a(\sqrt h).
+ J_h(g,\xi)&=(2\pi h)^{-5}\int_{\frg}e^{-\ii\tr(\xi v)/h}
+                 b_h(v)f(g\exp v)\dd v,\\
+ \dd\rho_h(g,\xi)&=J_h(g,\xi)J_h(g,\xi)^*\dd m_H(g)\dd\xi .
  \end{aligned}
+\]
+Plancherel and right invariance give total trace one. Integrating in
+$\xi$ replaces $ff^*$ at $g$ by its $b_h^2$ average at $g\exp v$.
+Thus the spatial marginals differ entrywise on any bounded Lipschitz
+test by $O(\sqrt h)$ times its Lipschitz constant. Shortest lengths
+change by factors $\exp(O(\sqrt h))$, so \eqref{eq:tail} gives spatial
+tightness and the logarithmic moment bound. The second momentum
+moment in Frobenius norm is bounded. Indeed differentiate the packet
+input in $v$ and use
+\[
+ h\|\nabla b_h\|_2=O(\sqrt h),\qquad h^2(E+2\kappa)=O_\tau(1).
+\]
+The exponential differential on the bump support uses bounded
+combinations of right derivatives. Hence there are subsequential
+limits of the trace and matrix measures, with each entry dominated
+in variation by the trace.
+
+In a skew unit direction $Z$ differentiation acts at $g\exp v$ as
+$R_Z$ plus right derivatives with coefficients $O(\|v\|)$. The first
+term has norm at most $\sqrt\kappa$, so the corresponding scaled
+derivative of the packet input has norm $O_\tau(\sqrt h)$. Thus the
+skew second moments tend to zero and every limit is supported on
+symmetric $\xi$. We have exact covariance
+\[
+ J_h(gk,k^{-1}\xi k)=\tau(k)^{-1}J_h(g,\xi).
+\]
+Taking orbits on the horizontal limit gives a matrix measure in the
+associated bundle over the cotangent space, with finite isotropy
+understood on the base. All calculations take place on $X_H$.
+
+\subsection{A test operator on the group}\label{sec:test}
+
+For a smooth compactly supported matrix test $a$ on $X_H\times\frg$
+define
+\[
+ \begin{aligned}
+ \widehat a(g,w)&=(2\pi)^{-10}\int_{\frg} e^{-\ii\tr(\xi w)}
+                         a(g,\xi)\dd\xi,\\
+ Q_h(a)f(g)&=\int_{\frg}\chi(\sqrt h\, w)\widehat a(g,w)
+                         f(g\exp(hw))\dd w ,
+ \end{aligned}
+\]
+where $\chi$ is smooth, supported in a fixed ball and equal to one
+near zero. Integration by parts in $\xi$ gives rapid decay in $w$
+uniformly in $g$ for any fixed number of $g,w$ derivatives of
+$\widehat a$. Use $\langle u,v\rangle=\int u^*v\dd m_H$. We claim
+\begin{equation}
+ \int\tr(a\dd\rho_h)=\langle f,Q_h(a)f\rangle+O_a(\sqrt h).
  \tag{6.1}\label{eq:packet}
 \end{equation}
-The bracket differentiates along the Hamiltonian flow. We give the
-calculation with no domain assumption on formal adjoints. It can be
-made on the torsion-free normal level-three cover with probability
-normalization. A nontrivial finite-order matrix there would give
-one of prime order $q$ of the form $I+3^k C$ with $k\ge 1$ and $C$
-nonzero modulo $3$. The binomial expansion contradicts the identity
-modulo $3^{k+1}$ for $q\ne 3$, and modulo $3^{k+2}$ for $q=3$.
-The packets and conclusions descend. Hecke comparisons are made on $X$.
-
-Write $A_h(a)$ for the operator of the quadratic test obtained by
-multiplying the packet and its conjugate and integrating center and
-frequency. Use coordinate half-densities with centers $q$ and local
-orthonormal frames. Covariance makes the rotation integral redundant.
-Write $V(q,y)$ for tangent coordinates of $y$ at $q$, so $V(q,q)=0$,
-and $C(q)=\partial_y V(q,q)$ sends coordinate increments to orthonormal
-ones. Its absolute determinant is the metric density $d(q)$. For small
-$h$ the kernel phase is
+Expand $J_h^*aJ_h$ with variables $v$ for the conjugated factor and
+$v+hw$ for the other. After frequency integration and changing the
+center from $g$ to $g\exp v$, the expression becomes
 \[
- \xi\cdot(V(q,y)-V(q,y'))/h=\eta\cdot(y-y')/h,
+ \int b_h(v)b_h(v+hw) f(g)^*\widehat a(g\exp(-v),w)
+      f(g\exp(-v)\exp(v+hw))\dd m_H(g)\dd v\dd w .
 \]
-where $\eta$ is the transpose of the segment average of $\partial_y V$
-applied to $\xi$. Make this frequency change. With $(2\pi h)^{-6}$
-outside, the amplitude is the integral in $q$ of
-\[
+Beyond the cutoff the error is smaller than every power of $h$ by
+decay, Cauchy--Schwarz and right invariance. Replacing the symbol by
+$\widehat a(g,w)$ costs $O(\sqrt h)$ by its derivative bounds.
+The distance between $\exp(-v)\exp(v+hw)$ and $\exp(hw)$ in a fixed
+local metric is $O(\|v\|h\|w\|)$ by smoothness and equality when
+either $v$ or $hw$ vanishes. Moving between them in the argument of
+$f$ costs at most this length times the full $L^2$ gradient norm,
+by integration along the path and Haar invariance. This gives
+$O_\tau(\sqrt h\,\|w\|)$ in $L^2$. Finally
+$\int b_h(v)b_h(v+hw)\dd v=1+O(\sqrt h\,\|w\|)$ by the $L^2$
+translation estimate. Fourier decay makes all errors integrable,
+proving \eqref{eq:packet}.
+
+Write $P_j=h^jD_j$ for $j=2,4$. Then
+\begin{equation}
  \begin{aligned}
- &d(q)d(y)^{-1/2}d(y')^{-1/2}b_h(V(q,y))b_h(V(q,y'))\\
- &\quad{}\times|\det\partial_y V(q,y)|\,|\det\partial_{y'} V(q,y')|
-              \,a(q,\xi)\,|\det(\partial\xi/\partial\eta)|.
+ Q_h(a)P_j&=Q_h(ap_j)+O_a(h),\\
+ (\ii/h)[P_j,Q_h(a)]&=Q_h(\cL_j a)+O_a(h),\\
+ \cL_j a(g,\xi)&=\left.\frac{d}{dt}\right|_{0}
+        a(g\exp(t v_j(\xi)),\xi),\\
+ v_2(\xi)&=2\xi,\qquad v_4(\xi)=4\xi^3 .
  \end{aligned}
-\]
-Constant volume normalizations cancel. Partition in the centers over
-the fixed compact support. At $y'=y$ the amplitude equals the
-coordinate symbol $a(y,\eta)+O(\sqrt h)$ with all fixed $y,\eta$
-derivatives. Indeed put $q=y+\sqrt h\,w$. The leading bump integral
-is $\int b(-C(y)w)^2\dd w=1/d(y)$. The two determinant factors
-change both tangent integrations to spatial coordinates, and the
-frequency Jacobian from $\xi$ to $\eta$ is $d(y)$ at the diagonal.
-The product before the $w$ integral is
-$d(y)d(y)^{-1}d(y)^2/d(y)=d(y)$, as required.
+ \tag{6.2}\label{eq:commute}
+\end{equation}
+The errors on smooth inputs are bounded by the indicated constants
+times the $L^2$ norm. For a word in $-\ii hR_X$ applied to $f$ before
+evaluation at $g\exp(hw)$, pass to the $w$ chart. Differentiating
+$\exp(hw)\exp(thX)$ there shows that each factor acts as $-\ii$
+times a vector field with coefficients smooth in $hw$ and equal to
+$X$ at zero. Integrate by parts onto
+$\chi(\sqrt h\, w)\widehat a(g,w)$. The constant coefficient term
+gives multiplication by the product of the $\tr(\xi X)$.
+All other terms contain a coefficient difference $O(h\|w\|)$,
+a coefficient derivative $O(h)$ or a cutoff derivative supported
+where $\|w\|\gg h^{-1/2}$. Integration of the kernel suprema in $w$
+gives $O(h)$ on $L^2$ by rapid decay and right invariance. This
+proves the first formula also for individual words.
 
-At $y'=y-\sqrt h\,u$ the amplitude in $y,u,\eta$ has uniformly
-bounded derivatives and fixed compact support by the same substitution.
-Taylor expand in $y'-y$ through degree four with integral remainder.
-Convert each power of the displacement to $h$ times a frequency
-derivative by integration by parts. The degree-$r$ term costs
-$O(h^{r/2})$ in every fixed symbol derivative of the resulting left
-symbol. Even after up to four $h$-scaled derivatives on either side,
-the remainder kernel is bounded by
+For the commutator, conjugation invariance of the defining tensor
+makes $P_j$ commute with right translation. The remaining terms
+differentiate the multiplier $\widehat a$ by the product rule.
+Terms with two or more derivatives on it are $O(h)$ after division
+by $h$ by the word estimate. For a single derivative, $\ii/h$ cancels
+$-\ii h$. Acting on $g\mapsto f(g\exp(hw))$, each remaining $R_X$
+becomes $R_{\Ad(\exp(-hw))X}$ on $f$ at the translated point.
+These coefficients are smooth in $hw$, and the same integration by
+parts allows replacement by their values at zero at cost $O(h)$.
+Summing the possible positions of the single derivative gives the
+trace-gradient of $p_j$ in \eqref{eq:commute}, since odd powers
+of $\xi$ are infinitesimally symplectic. The center acts by scalar
+differential expressions on every entry. The calculation uses only
+the group chart at the identity and requires no uniform injectivity
+radius on the quotient.
+
+\subsection{Conditional flows on the limiting shell}\label{sec:flows}
+
+Let $e_{j,h}$ be the real eigenvalues of $P_j$, so $e_{2,h}=1$.
+On a convergent packet subsequence first test with a nonnegative
+scalar times the identity of positive limiting integral. By
+\eqref{eq:packet} and \eqref{eq:commute}, the expectation of
+$Q_h(a)P_4$ is bounded and equals $e_{4,h}$ times the expectation
+of $Q_h(a)$, whose limit is positive. Extract limiting values $e_j$.
+The commutator expectations vanish by formal adjointness, compact
+spatial support and the eigen-equations. Thus any such limit satisfies
 \[
- C_N h^{5/2}h^{-6}(1+|y-y'|/h)^{-N}.
+ \supp\rho\subset\{(g,\xi):\xi\in\frp,\ p_2(\xi)=1,\ p_4(\xi)=e_4\},
+ \qquad \int\tr((\cL_j a)\dd\rho)=0 .
 \]
-The five derivatives in $y'$ cost at most $h^{-5/2}$ before five
-integrations by parts. Scaled spatial derivatives cost bounded factors
-and further frequency integrations give the decay. Row and column
-integration bounds the $L^2$ operator norm by $O(h^{5/2})$.
+Indeed the product formula gives zero integral of every scalar test
+times $p_j-e_j$, hence of nonnegative tests times $(p_j-e_j)^2$
+against the trace. Both flows keep $\xi$ fixed and are complete.
+Composing tests with each flow and differentiating proves invariance
+entry by entry. On the shell this is parallel transport along the
+horizontal geodesics in the moving frame, including when ordered
+eigenspaces merge.
 
-Multiplication of a left kernel of symbol $a_0$ by the differential
-operator on either side gives principal product $p_j a_0$ with $O(h)$
-error. The commutator $(\ii/h)[P_j,A_h(a)]$ has symbol
+A symmetric symplectic Lie matrix anticommutes with the complex
+structure. Choose orthonormal positive eigendirections and their
+complex partners, completing on the complex kernel. This gives the
+ordered diagonal
 \[
- \partial_\eta p_j\cdot\partial_y a_0
-       -\partial_y p_j\cdot\partial_\eta a_0+O(h).
+ \Lambda=\diag(x,y,-x,-y),\qquad x\ge y\ge0,\qquad 2(x^2+y^2)=1 .
 \]
-On the left apply the product rule to $(hD_y)^\alpha$, retaining the
-one derivative on the amplitude. On the right move derivatives by
-parts, Taylor expand each coefficient at $y$ and turn its linear
-displacement into a frequency derivative. Coefficient derivatives
-from transposition cancel derivatives on the momentum monomial.
-Terms with at least two displacements or derivatives have two factors
-of $h$ by the same integrations and the integrable kernel bound.
-Lower order symbols already carry $h$ before commutation. Fixed
-cutoffs on both sides of each local kernel can be taken equal to one
-near the center support. Removing them in the left symbol formula
-affects only separated variables and costs arbitrary powers of $h$
-by frequency integration. This proves the product and commutator
-formulas with the required differentiated error on the noncompact
-quotient.
+Here $\Lambda$ denotes momentum, distinct from the lattice in
+\secnum{sec:even}. Since $2(x^4+y^4)=e_4$ fixes the pair of squares
+together with the quadratic equation, the shell is a single $K$-orbit
+in momentum. The trace momentum marginal is its uniform probability
+$\omega$ by covariance. Disintegrate the trace over $\xi$ and then
+use the matrix densities against it. Testing also against functions
+of $\xi$ gives both flow invariances of the conditional laws almost
+everywhere, first at rational and then at all times.
 
-\paragraph{The shell and its flows.}
-Choose a convergent packet subsequence and a nonnegative $a$ of
-positive limiting integral. The expectation of $A_h(a)P_j$ is bounded
-by the product calculation and equals $e_{j,h}$ times the expectation
-of $A_h(a)$. The eigenvalues are therefore bounded on this subsequence.
-Formal adjointness on compact support gives the commutator expectation
-as $\ii(\overline{e_{j,h}}-e_{j,h})/h$ times the expectation of
-$A_h(a)$. This proves \eqref{eq:packet} and bounds
-$2\operatorname{Im}(e_{j,h})/h$. After extraction denote its limit
-by $\beta_j$. For the limit $\rho$ we obtain
-\[
- \supp\rho\subset\{p_j=\lim e_{j,h}\},\qquad
- \int\{p_j,a\}\dd\rho=\beta_j\int a\dd\rho
- \qquad(j=2,4).
-\]
-The limiting eigenvalues are real. The Hamiltonian flows are complete
-and translate $g$ on the right by $\exp(t\nabla p_j(\xi))$ at fixed
-frame momentum $\xi$. Indeed parallel transport along $g\exp(tV)K$
-for symmetric $V$ keeps the symmetric components constant in this
-frame. The connection taking the skew part of $g^{-1}\mathrm{d}g$
-is metric and torsion free since brackets of symmetric matrices are
-skew. The polynomials are parallel, so Hamilton's equations give the
-stated velocities and parallel momentum for all momenta. Testing
-along a flow for each finite time gives pushforward $e^{t\beta_j}\rho$
-by the scalar differential equation. Its mass is one, hence
-$\beta_j=0$. For $j=2$ the coefficient in \eqref{eq:packet} vanishes
-already before passage to the limit, since $e_{2,h}=1$.
-
-\paragraph{Ordered frames.}
-The matrix $\xi$ anticommutes with the complex structure, so its
-eigenvalues in symplectic order are $x,y,-x,-y$, with $x\ge y\ge 0$.
-Choose orthonormal positive eigendirections and their complex partners,
-completing on the complex kernel. The two power sums determine
-$x^2,y^2$ and $x\ne 0$ on the shell. Choose a Borel diagonalizer
-$k(\xi)\in K$ in this order by projections and orthogonalization.
-Let $K_0$ be the stabilizer in $K$ of the limiting diagonal.
-Integrate the point masses at
-\[
- \Gamma g k(\xi)l\quad\text{with weight}\quad
- |J_h(g,\xi)|^2\dd m(g)\dd\xi\dd l ,
-\]
-where $\mathrm{d}l$ is Haar probability on $K_0$. On the limiting
-shell the diagonalizer coset modulo $K_0$ is continuous in the
-following sense. For converging momenta every limit of diagonalizers
-belongs to the same coset, by compactness. Compact restriction and
-uniform continuity at the shell therefore give convergence to the
-uniform frame lift $\mu$ of $\rho$ on the chosen subsequence.
-Its spatial projection is the limiting mass measure.
-
-The gradients $2\xi$ and $4\xi^3$ at the diagonal centralize $K_0$.
-Their exponentials give invariance under the full positive diagonal
-$A_0$ for $x>y>0$. On $y=0$ and $x=y$, respectively, the diagonal
-logarithms obtained up to scale are
+Choose $k$ with $k^{-1}\xi k=\Lambda$ and right translate the conditional
+laws by $k$. The velocities become $2\Lambda,4\Lambda^3$. For $x>y>0$
+they span the full split diagonal algebra by the two-by-two determinant.
+Write $A_0$ for the positive diagonal group. For $y=0$ and $x=y$,
+respectively, the available generators up to scale are
 \begin{equation}
  H_K=\diag(1,0,-1,0),\qquad H_S=\diag(1,1,-1,-1).
- \tag{6.2}\label{eq:walls}
+ \tag{6.3}\label{eq:walls}
 \end{equation}
-Both are also available in the regular case.
-
-Before taking limits these frame densities are squared norms of
-Hilbert-valued joint Hecke eigenfunctions. At $g$ the vector is the
-function of $\xi,l$ given by
-$J_h(g l^{-1}k(\xi)^{-1},\xi)$. Every left correspondence commutes
-with the right shifts in this expression.
+Both are available in the regular case. The conditional trace
+probabilities have finite logarithmic moment by \secnum{sec:tails}
+and integration. We next retain the Hecke equations over $\xi$
+to identify the projections of these laws to $X$. This order of
+operations avoids any continuity assumption on eigenvectors at a
+collision.
 
 \section{Retaining the equations on common parts}\label{sec:lifts}
 
 To retain linear cancellation on a singular limit, keep all pairwise
-inner products on the countable orbit of a frame. Let $\Delta$ be the
-countable group of normalized positive rational similitudes, including
-$\Gamma$. Lift the frame probability to a locally finite left
-$\Gamma$-invariant measure $\nu$ on $G$ by counting sheets, using
-the same letter downstairs when clear. Write $\nu_r(E)=\nu(rE)$ for
-$r\in\Delta$. Choose a locally finite measure $\tau$ dominating all
+inner products on the countable orbit of a frame. Use $\Delta$ of
+\secnum{sec:level}. We work first on $X\times\frg$, with $\Delta$
+acting on lifted frames and leaving the auxiliary variable $\xi$
+unchanged, then on $X$. Write $\nu$ for the projected trace probability
+and also for its locally finite counting lift to the group, suppressing
+$\xi$ from the notation.
+Write $\nu_r(E)=\nu(rE)$ for
+$r\in\Delta$. Choose a locally finite measure $\theta$ dominating all
 $\nu_r$ by a strictly positive weighted sum finite on a compact
 exhaustion. It is quasi-invariant under $\Delta$ because composition
 permutes the translates. Write $J_d$ for the density of $E\mapsto
-\tau(dE)$ with respect to $\tau$ for $d\in\Delta$.
+\theta(dE)$ with respect to $\theta$ for $d\in\Delta$.
 
 \paragraph{Lifted equations.}
 We will use the following data for the frame limit and for the
@@ -989,39 +1436,53 @@ conditional probabilities specified below.
 \begin{itemize}
 \item For almost every $g$ there are vectors $v_r(g)$, $r\in\Delta$,
 in a common Hilbert space at $g$, of squared norms
-$\mathrm{d}\nu_r/\mathrm{d}\tau$. Their Gram matrices satisfy
+$\mathrm{d}\nu_r/\mathrm{d}\theta$. Their Gram matrices satisfy
 \[
  G_{r,s}(dg)J_d(g)=G_{rd,sd}(g),\qquad
  v_{\gamma r}=v_r\quad(\gamma\in\Gamma).
 \]
-\item The $T,Z$ sums on the indices at every $r$ equal $t_p v_r$
-and $z_p v_r$, respectively. A sum at $r$ uses the indices $br$
-for its listed left representatives $b$. These assertions hold
-simultaneously for the countably many indices and primes.
+\item The $T^2,Z$ sums on the indices at every $r$ equal $u_p v_r$
+and $z_p v_r$, respectively, with $u_p\ge0$ and $z_p$ real.
+A term $b$ uses the index $br$. These assertions hold simultaneously
+for all indices and good primes.
 \end{itemize}
 
-Indeed take limits of Gram matrix measures for the vectors in
-\secnum{sec:packets} evaluated at $rg$ against Haar measure on $G$.
+Form the packet of \secnum{sec:packets} in the enlarged level vector
+of \secnum{sec:level}, denoting it by $F_h(g,\xi)$. Its squared norm
+is the projected trace density. The vectors used to form the Gram
+measures against Haar measure times $\mathrm{d}\xi$ are
+\[
+                  P_r F_h(rg,\xi),\qquad r\in\Delta .
+\]
+The unitary factor is essential in off-diagonal entries. Covariance
+holds before taking limits by $P_{rd}=P_dP_r$, since the common
+factor $P_d$ preserves inner products. The right packet integral
+commutes with the left operators, giving the even equations at each
+index. Local sections give convergence of the diagonals on compact
+tests to the translated counting lifts.
 Local boundedness follows by Cauchy--Schwarz from local bounds on the
 diagonals. Use diagonal extraction on compact tests and also for the
 eigenvalues, bounded at each fixed prime by degree times weight.
 The diagonal limits are $\nu_r$. Positivity on rational complex
 linear combinations gives absolute continuity of all entries against
-$\tau$ and positive semidefinite densities almost everywhere. Take
+$\theta$ and positive semidefinite densities almost everywhere. Take
 the formal span modulo the null space and complete. Change of variables
 gives covariance. The squared norm of each equation residual is zero
 as a measure by convergence of its finite Gram expansion. This
 construction requires no pointwise convergence of eigenfunctions.
 
 \paragraph{Shared labels.}
-Call a Borel label $F$ on $X$ \emph{shared} if for every $r,s$,
-\[
- F(\Gamma rg)=F(\Gamma sg)
- \quad\text{where both diagonal densities are positive, almost everywhere}.
-\]
-Equivalently, by local sections, the labels agree on the common part
-of the two counting lifts on every rational Hecke cover. The common
-part is the set where both densities relative to their sum are positive.
+A Borel label $F$ on $X$ or on the product is \emph{shared} if, for
+every $r,s\in\Delta$, $F(\Gamma rg)=F(\Gamma sg)$ almost everywhere
+where both corresponding diagonal densities are positive.
+Equivalently the two labels agree on the common part of the counting
+lifts to every Hecke cover from $\Delta$. The common part is where
+both densities relative to their sum are positive. Indeed the cover
+for $d\in\Delta$ has group $\Gamma\cap d^{-1}\Gamma d$ and maps
+$[g]\mapsto\Gamma g,\Gamma dg$ with identity on the auxiliary variable.
+The intersection has finite index on each side by clearing rational
+denominators when conjugating a sufficiently deep principal subgroup.
+Taking $d=sr^{-1}$ and using local sections gives the comparison.
 
 \begin{lemma}\label{lem:shared}
 The lifted equations persist under conditioning on a shared label.
@@ -1047,6 +1508,11 @@ shows that shared labels remain shared upon conditioning on another
 shared label.
 \end{proof}
 
+In particular $\xi$ is shared. Lemma~\ref{lem:shared} gives the
+lifted equations on $X$ for the projected conditional laws of
+\secnum{sec:flows} for almost every $\xi$, also after the fixed
+right rotation for that $\xi$. All subsequent uses concern $X$ alone.
+
 \paragraph{Sheet arithmetic.}
 Hilbert space calculations on these vectors use the usual counting
 adjoints. A section at $g$ is a measurable vector in the completed
@@ -1058,7 +1524,7 @@ Multiply the transported section by $\sqrt{J_d(g)}$ for pullback,
 denoted by $L_d$. Then
 \[
  L_d v_r=v_{rd},\qquad L_e L_d=L_{de},\qquad
- \int_B\|L_d w(g)\|^2\dd\tau(g)=\int_{dB}\|w(g)\|^2\dd\tau(g)
+ \int_B\|L_d w(g)\|^2\dd\theta(g)=\int_{dB}\|w(g)\|^2\dd\theta(g)
 \]
 for every measurable $B$, by the chain rule and reindexing.
 On a quotient use equivariant sections for the integral group and
@@ -1077,7 +1543,12 @@ every frame. We can likewise take a fixed real endomorphism $D_0$ up
 to sign for which $gD_0g^{-1}$ is rational up to sign. On the space
 of rational marks give the section its full value at that mark and
 zero elsewhere. The sum of squared norms on this cover remains one.
-The $T,Z$ equations hold with the mark transported by the same rational
+More explicitly, for the countable mark set $\mathcal M$ use the
+quotient of $G\times\mathcal M$ by the simultaneous left action of
+$\Gamma$, with counting measure on the second variable. A branch
+$b$ at $(g,M)$ takes its value from $(bg,bM)$ using the transport
+above, independently of the left representative in the sum.
+The $T^2,Z$ equations hold with the mark transported by the same rational
 map, using conjugation for endomorphisms. Indeed at $g$ every nonzero
 index $r$ carries exactly $rgW$ or $rgD_0g^{-1}r^{-1}$. By countability
 this holds simultaneously, including when the base index has zero
@@ -1091,26 +1562,30 @@ A probability with the lifted equations admits no fixed real line or
 Lagrangian $W$ such that $gW$ is rational almost surely.
 \end{proposition}
 \begin{proof}
-Let $F$ be the section on the full marked space. For each prime,
+Let $F$ be the section on the full marked space. The transported
+operators are bounded and self-adjoint by their finite row and column
+degrees. Hence the one-prime splitting giving \eqref{eq:evenrec}
+applies even if its signed summands leave the graph of the mark.
+For each good prime,
 $Q_\infty$ commutes with $B$ since it projects to the unitary part
 of $U$. On that part $B$ is a unitary shift of $\log D$ by $\log p$.
 It has no eigenvector, since the squared masses of such a vector
 on disjoint translates of $1\le D<p$ would all be equal. Indeed gap
 cutoffs commute with the $Q_j$, and $U,B$ move them exactly.
-A nonzero vector killed by the polynomial \eqref{eq:recurrence} on
+A nonzero vector killed by the polynomial \eqref{eq:evenrec} on
 this summand would generate a nonzero finite dimensional invariant
 space containing an eigenvector. Thus $Q_\infty F=0$.
 
-By \secnum{sec:modes}, $|t_p|+|s_p|\le C$ uniformly. Choose a band
+By \secnum{sec:modes}, $u_p+|s_p|\le C$ uniformly. Choose a band
 $a\le D\le b$ of positive mass, with $0<a<b<\infty$. For $i\ge 1$
 the norm of $B^i F$ on it is at most the norm of $F$ on
 $a/p^i\le D\le b/p^i$ by the cutoff identity in \secnum{sec:tails}
 and contraction. This tends to zero as $p$ increases, by finiteness
-and $D>0$. The coefficients in \eqref{eq:recurrence} stay bounded
+and $D>0$. The coefficients in \eqref{eq:evenrec} stay bounded
 and $c_0=1$, contradicting the positive band mass.
 \end{proof}
 
-\section{Local paths and a balanced choice of operators}\label{sec:paths}
+\section{Local paths and an even choice of operators}\label{sec:paths}
 
 We use integers localized at $p$ or their completion $\mathbb{Z}_p$, the
 compatible residues modulo all powers of $p$. A unit is exactly an
@@ -1188,7 +1663,7 @@ In particular,
  \tag{8.1}\label{eq:squares}
 \end{equation}
 For the second identity use the index-$p$ intersection neighbors in
-\secnum{sec:theorem}. Multiplication of indices bounds a two-step
+\secnum{sec:even}. Multiplication of indices bounds a two-step
 intersection index by $p^2$. For index $p^2$ the intermediate contains
 the common intersection and is contained in the sum. Indeed the triple
 intersection already has index at most $p^2$ in the initial lattice,
@@ -1204,38 +1679,84 @@ intersection inside the initial lattice with index $p^2$ there.
 The $p-1$ other lifts of the same line all work. This proves
 \eqref{eq:squares}.
 
-\paragraph{The lower alternative.}
-Writing $\omega_j$ for the eigenvalue of $W_j$, the joint equations
-give $W_2,W_4$ eigenvector equations and an absolute $c_0>0$ such that
-for all sufficiently large $p$,
+By simultaneous reduction as in \secnum{sec:even}, these local normal
+forms classify the global left classes up to the right integral action.
+The identities therefore hold for the pullbacks, including transported
+marks. In particular $T$ commutes with $Z$. Every shape $(a,b)$
+occurs in $T^{2a}$ with normalized coefficient at least one. Take
+positive first-coordinate half-steps and $a+b$ positive followed by
+$a-b$ negative second-coordinate half-steps. This stays dominant,
+and the reverse rule gives the bound at each step. Consequently a
+bounded positive combination of shapes with integral $a$ and
+$2a\le6$ is bounded coefficientwise by a constant times a sum of even
+powers of $T$.
+
+\paragraph{Three even operators.}
+Write $C_{ij}=C(i/2,j/2)$ for single digits $i,j$. We need operators
+all of whose shapes have $b\ge1$. Our choices are
 \begin{equation}
- \max(|t|,|\omega_2|,|\omega_4|)\ge c_0 .
+                    W_2,\qquad W_4,\qquad T C_{53}.
  \tag{8.2}\label{eq:alternative}
 \end{equation}
-Indeed use $T^2,TZ,TW_2,Z^2,TC(3/2,1/2),TW_3$ in order to solve
-for $W_2,C(3/2,1/2),W_3,C(2,0),C(2,1),W_4$, respectively. Each
-new coefficient is $1+O(1/p)$. If $t,\omega_2$ tend to zero with
-$p$ increasing, $z$ tends to $-1$, the $C(3/2,1/2)$ and $W_3$ values
-tend to zero, and \eqref{eq:squares} gives the same for $C(2,0)$.
-The penultimate product has terms $C(2,1),C(2,0),W_2,Z$, so the
-$C(2,1)$ value tends to one. The last product has terms
-$W_4,C(2,1),W_2$, forcing $\omega_4\to-1$. This proves
-\eqref{eq:alternative} even at degenerate eigenvalues.
+The last is a positive sum of shapes $C_{42},C_{44},C_{62},C_{64}$.
+We claim that these three operators act by scalars under the lifted
+equations and, for every sufficiently large good $p$, at least one
+scalar has absolute value $\ge c_0$ for an absolute $c_0>0$.
 
-For a probability with the lifted equations select one such $W$ per
-prime in a list of $N$ primes. For a Borel set $E$ let $R(E)$ bound,
+Use $t$ as a formal variable for $T$ and put $z=s-1-p^{-2}$.
+Solve for the following shapes in order by expanding the indicated
+products and subtracting the known shapes.
+\[
+ \begin{array}{c|cccccccc}
+  \text{shape}   &W_2&C_{31}&W_3&C_{40}&C_{42}&W_4&C_{51}&C_{53}\\
+  \text{product} &T^2&TZ&TW_2&Z^2&TC_{31}&TW_3&TC_{40}&TC_{42}
+ \end{array}
+\]
+The reverse rule and \eqref{eq:squares} give unit coefficient for
+the new shape and bounded polynomial coefficients in $1/p$ for all
+others. The parity in $t$ agrees with the first subscript modulo two.
+Thus the operators in \eqref{eq:alternative} are polynomials in
+$T^2,Z$ and one may evaluate them at $t^2=u$.
+
+Write $\omega_j$ and $c_{ij}$ for the polynomials of $W_j$ and
+$C_{ij}$. Exactly $\omega_2=t^2-(1+1/p)s$. The limiting relations
+as $1/p\to0$, with $z=s-1$, are
+\[
+ \begin{aligned}
+ c_{31}&=tz-t,                    &\omega_3&=t\omega_2-c_{31}-t,\\
+ c_{40}&=z^2-\omega_2-1,         &c_{42}&=t c_{31}-c_{40}-\omega_2-z,\\
+ \omega_4&=t\omega_3-c_{42}-\omega_2,&c_{51}&=t c_{40}-c_{31},\\
+ c_{53}&=t c_{42}-c_{51}-\omega_3-c_{31}.
+ \end{aligned}
+\]
+In particular the limiting polynomial of $\omega_4$ is
+\[
+                  t^4-3st^2+s^2+2t^2-1 .
+\]
+Its weighted degree is at most four for every $p$, with weights one
+for $t$ and two for $s$. Suppose all three scalars tend to zero along
+primes tending to infinity and set $t=\sqrt u$. If $t$ is unbounded,
+pass to a subsequence tending to infinity. Then $s/t^2\to1$ by
+$\omega_2$, so $\omega_4/t^4\to-1$, a contradiction. Otherwise $s$
+is bounded as well. Passing to limits gives $s=t^2$ and
+$0=-(t^2-1)^2$. At $t^2=s=1$ we have $c_{31}=-t$, $\omega_3=0$,
+$c_{40}=-1$, $c_{42}=c_{51}=0$ and $tc_{53}=1$. This proves the claim.
+
+\paragraph{Weighted returns.}
+For a probability with the lifted equations select one such operator per
+prime in a list of $n_0$ primes. For a Borel set $E$ let $R(E)$ bound,
 at each $x\in E$, the total product weight of paths
 \[
  x\longrightarrow y\longleftarrow x',\qquad x'\in E,
 \]
 using any two selected sums, with repetitions allowed. Then
 \begin{equation}
- \nu(E)\le R(E)/(c_0 N)^2 .
+ \nu(E)\le R(E)/(c_0 n_0)^2 .
  \tag{8.3}\label{eq:returns}
 \end{equation}
 Apply the sum of operators with signs matching their eigenvalues
 to the basic section cut to $E$. Its inner product with the full
-section has magnitude at least $c_0 N\nu(E)$. Its squared norm is
+section has magnitude at least $c_0 n_0\nu(E)$. Its squared norm is
 at most $R(E)\nu(E)$ by expansion, bounding each inner product by
 half the sum of squared norms and reversing paths. The same holds
 on marked spaces with transported marks, without a density assumption
@@ -1330,14 +1851,14 @@ reducible returns.
 
 \subsection{A flag bound on a recurrent segment}\label{sec:flags}
 
-Fix $H$ equal to either diagonal in \eqref{eq:walls}, with either
-sign or a Weyl permutation, and set $a_t=\exp(tH)$. Its top
-eigenspace $E_H$ is a line or a Lagrangian. Measure distance between
+Take $H_*$ equal to either diagonal in \eqref{eq:walls}, with either
+sign or a Weyl permutation, and set $a_t=\exp(tH_*)$. The top
+eigenspace $E_*$ of $H_*$ is a line or a Lagrangian. Measure distance between
 such flags by the norm of the difference of orthogonal projections.
 
 \begin{proposition}\label{prop:flags}
 In a relatively compact Borel set of lifts, consider the frames with
-$gE_H$ within $\varepsilon$ of $g_0 E_H$, with $g_0,g_0^{-1}$ bounded.
+$gE_*$ within $\varepsilon$ of $g_0 E_*$, with $g_0,g_0^{-1}$ bounded.
 Suppose for a large integer $n$ that
 \begin{equation}
  \varepsilon\le C\exp(-n),\qquad
@@ -1356,12 +1877,15 @@ segment change by fixed factors.
 
 \begin{proof}
 Take $P=\exp(\gamma n)$ with $\gamma>0$ small. List all integral
-return matrices $R$ from the indicated set to itself with two balanced
-steps of lengths $i,j\in\{1,2,4\}$ at primes $p,q\le P$. Restore
+return matrices $R$ from the indicated set to itself with two steps
+from all shapes in \eqref{eq:alternative} at primes $p,q\le P$.
+Choose this list before choosing the auxiliary integer or restricting
+the primes. Each step has multiplier exponent $2$, $4$ or $6$.
+For exponents $i,j$ restore
 the scalar to give multiplier $p^i q^j$ and use $\Gamma$ on the
-terminal side to reach the chosen lift. Thus $\|R\|\le CP^4$. In
+terminal side to reach the chosen lift. Thus $\|R\|\le CP^6$. In
 the $g_0$ frame the blocks mapping the top space out of itself are
-$O(P^4\varepsilon)$, since $R$ sends one nearby flag exactly to
+$O(P^6\varepsilon)$, since $R$ sends one nearby flag exactly to
 another. In the line case the block from the middle to the bottom
 has the same bound by applying the argument to $R^\sharp$ in the
 reverse direction and taking the symplectic transpose.
@@ -1370,17 +1894,18 @@ The $(i',j')$ block of
 \[
  a_{n/4}^{-1}g_0^{-1}R g_0 a_{n/4}
 \]
-acquires the factor $\exp((H_{j'}-H_{i'})n/4)$. For
-$H_{j'}>H_{i'}$ this multiplies the errors by at most $\exp(n/2)$.
+acquires the factor $\exp((h_{j'}-h_{i'})n/4)$, with $h_i$ the
+corresponding weights of $H_*$. For $h_{j'}>h_{i'}$ this multiplies
+the errors by at most $\exp(n/2)$.
 The other off-weight blocks gain at least $\exp(-n/4)$ without
 using the flag error. Thus all off-weight blocks are bounded by
-$CP^4\exp(-n/4)$. Choose a reduced representative
+$CP^6\exp(-n/4)$. Choose a reduced representative
 $g'=\gamma_0 g_0 a_{n/4}$ with
 $\|g'\|+\|(g')^{-1}\|\le C\exp(C\beta n)$ by \secnum{sec:marks}.
 The integral conjugates $R'=\gamma_0 R\gamma_0^{-1}$ have entries
 bounded by $C\exp(C(\gamma+\beta)n)$ and satisfy
 \[
- \|[R',g'H(g')^{-1}]\|\le C\exp(-n/4+C(\gamma+\beta)n).
+ \|[R',g'H_*(g')^{-1}]\|\le C\exp(-n/4+C(\gamma+\beta)n).
 \]
 
 We construct a single integral $D_0$ in the original coordinates
@@ -1389,9 +1914,9 @@ $\|D_0\|\le C\exp(Cn)$. Use the homogeneous integer system in the
 ten symplectic Lie coordinates imposing commutation with every $R'$.
 Choose independent rows and pivot columns. A nonsingular minor has
 absolute value at least one, so correcting the pivot coordinates of
-$g'H(g')^{-1}$ costs at most $C\exp(-n/4+C'(\gamma+\beta)n)$ by
+$g'H_*(g')^{-1}$ costs at most $C\exp(-n/4+C'(\gamma+\beta)n)$ by
 cofactors, independently of the number of rows. Choose $\beta,\gamma$
-small enough that this error times $1+\|g'H(g')^{-1}\|$ tends to zero.
+small enough that this error times $1+\|g'H_*(g')^{-1}\|$ tends to zero.
 The corrected real vector still has nonzero trace of its square.
 Clearing the pivot determinant gives integral nullspace basis vectors
 of size at most $C\exp(C'(\gamma+\beta)n)$. By polynomial interpolation
@@ -1402,19 +1927,24 @@ is required.
 
 Among $\sqrt P\le p\le P$ the excluded integer of
 Lemma~\ref{lem:centralizer} removes $O(1)$ primes, since its logarithm
-is $O(n)$. Select operators by \eqref{eq:alternative} at the others.
-For distinct primes the terminal lattice $R^\sharp\mathbb{Z}^4$ is stable
-under $D_0$, by commutation. The two local choices bound the number
-of terminal frames by $Cp^i q^j$, with one intermediate per terminal
-by coprime primary decomposition. Lattices determine frames since
-two bases for the same divided form differ by $\Gamma$. Multiplying
-by $p^{-3i/2}q^{-3j/2}$ gives total weight at most
-$Cp^{-i/2}q^{-j/2}$ per ordered prime pair. For equal primes the paths
-are dominated by $T^{2i}$. For each of boundedly many shapes there
-are at most $Cp^{2a}$ stable terminal lattices, with individual
-coefficient at most $Cp^{-2a-b}$. Hence \eqref{eq:returns} bounds
-the probability by $C(1/N+P^{-1/2})$ for $N\gg P/\log P$ selected
-primes, proving the assertion.
+is $O(n)$. Omit also $\Sigma$. Select operators by
+\eqref{eq:alternative} on the remaining $n_0\gg P/\log P$ primes.
+For distinct primes the terminal lattice $R^\sharp\mathbb{Z}^4$ is
+stable under $D_0$ by commutation. For given shapes $(a,b),(a',b')$
+there are at most $Cp^{2a}q^{2a'}$ terminal lattices, with one
+intermediate per terminal by coprime primary decomposition.
+Lattices determine terminal frames since bases for the same divided
+form differ by $\Gamma$. Multiplication by the weights leaves at most
+\[
+                  Cp^{-b}q^{-b'}\le C/P
+\]
+per ordered pair after the bounded sum over shapes. For equal primes
+the chains are dominated by a bounded sum of powers $T^j$ with
+$j\le12$. Each terminal shape has at most $Cp^{2a}$ stable lattices
+of individual weight at most $Cp^{-2a-b}$. There are boundedly many
+shapes, including the scalar return. Common scalar powers cause no
+change at fixed total multiplier. Hence \eqref{eq:returns} bounds
+the mass by $C(1/n_0+1/P)$, as required.
 \end{proof}
 
 For an $a_t$-invariant probability with integrable $\log^+(1/\ell)$,
@@ -1433,7 +1963,7 @@ self-adjoint. For a probability with the lifted equations,
 $gD_0g^{-1}$ cannot be proportional to a nonzero rational matrix
 almost surely.
 \end{proposition}
-\begin{proof}
+
 Call such a proportionality a projective rational mark. Multiplication
 of a rational representative by a rational scalar makes its square
 $dI$ for a signed square-free integer $d$. The label $d$ is countable
@@ -1454,63 +1984,165 @@ with good primes uniform because the polynomial is $X^2-d$. As in
 \secnum{sec:flags}, \eqref{eq:returns} with arbitrarily many large
 primes forces the mass to vanish, a contradiction.
 
-\paragraph{Self-adjoint marks.}
-The two eigenplanes over a splitting field are symplectic and mutually
-perpendicular. Here counting stable Lagrangians alone is too costly.
-For $p\nmid 2d$ let the level $k$ be the least nonnegative integer
-for which $p^kD$ is integral at $p$. The two inclusions of a $T$
-step show that the level changes by at most one.
+We now treat the self-adjoint case. Counting stable planes alone
+costs order $p^2$ already in $T$, and $T^2$ can mix the two signs.
+We use $Z$ to control this interference.
 
-At level zero the neighbors staying at zero correspond to $D$-stable
-Lagrangians modulo $p$. There are $O(p^2)$, since in the split case
-one chooses a line in each eigenplane and in the nonsplit case a
-line over the quadratic residue extension. All other neighbors go
-to level one. At $k>0$ the reduction of $p^k D$ is nonzero, square
-zero, self-adjoint and of rank two. Indeed multiplication by the form
-matrix gives a skew matrix of even rank, and square zero bounds the
-rank by two. The image equals the kernel, a Lagrangian $L$.
-For the neighbor associated to a Lagrangian $M$ modulo $p$ to go
-down, application of $p^kD$ to its lifted plane must land in $p$
-times the target lattice. Thus $M\subset L$, giving at most one
-lower neighbor. To stay at the same level requires stability of $M$
-under the reduction. A transverse $M$ has image all of $L$, which
-is impossible. At most $1+(p+1)p$ planes meet $L$ in a line or more,
-by incidence. These counts are independent of bases and sign.
+\subsection{Neighbors of a self-adjoint endomorphism}\label{sec:neighbors}
 
-\paragraph{Energy in the first two positive levels.}
-Cut the marked section by level and impose a restriction on
-denominators away from $p$, preserved by $T$. Write $u_k$ for the
-norms. Between successive levels the block of $T$ has norm at most
-$C$ by the two degree bounds and normalization. From level zero to
-one it is bounded below in norm by a positive constant. Each target
-has at most one predecessor, and at least $d_p-O(p^2)$ of the
-$d_p=(p+1)(p^2+1)$ edges from each level-zero point go up. Thus
-squaring this block on a level-zero section gives a lower bound
-$p^{-3}(d_p-O(p^2))$ times its squared norm by the sheet arithmetic
-of \secnum{sec:lifts}. Within a level the norm is at most $C\sqrt p$.
-
-Fix $M$ so the set of total denominator at most $M$ has mass $m_0>0$.
-For $p>M$ restrict the denominator away from $p$ to be at most $M$.
-Then $u_0^2=m_0$ and every $u_k\le 1$. The equations at zero and
-one give
+Suppose $D_0^\sharp=D_0$. For a good prime $p\nmid2d$ the level $k$
+is the least nonnegative integer with $p^k D$ integral locally.
+It is independent of sign and of the integral symplectic basis.
+Work up to scalar on a local lattice $L$, using its unimodular
+alternating form after division by the multiplier. A $T$ neighbor
+is the inverse image of a Lagrangian in $L/pL$. This describes
+reverse edges as well. The two inclusions show that the level
+changes by at most one. With $\one_k$ the level-$k$ projection put
 \[
- |t_p|u_0\le C\sqrt p\,u_0+C u_1,\qquad
- c u_0\le (|t_p|+C\sqrt p)u_1+C u_2.
+ A_k=\one_k T\one_k,\qquad B_k=\one_{k+1}T\one_k,\qquad
+ Z_{i,j}=\one_i Z\one_j .
 \]
-The first gives $|t_p|\le C(m_0)\sqrt p$ on this restriction.
-The second and Cauchy--Schwarz now force
+We omit the comma for single digits, as in $Z_{10}$. This notation
+is local to \secnum{sec:split}. In particular $B_k$ takes functions
+on level $k$ to functions on level $k+1$ by evaluation at lower
+neighbors. Let $\epsilon=1$ if $d$ is a square modulo $p$ and
+$\epsilon=-1$ otherwise. We will prove
+\begin{equation}
+ \begin{aligned}
+ B_0^*B_0&=\beta I,\qquad \beta=1-\epsilon p^{-2},\\
+ B_k^*B_k&=I\quad(k\ge1),\qquad \|A_k\|\le C\sqrt p\quad(k\ge0),\\
+ A_{k+1}B_k&=Z_{k+1,k}\quad(k\ge0),\\
+ B_0^*Z_{10}&=\alpha A_0,\qquad \alpha=1-\epsilon p^{-1},\\
+ \|Z_{k,k}\|&\le C,\qquad \|Z_{k+1,k}\|\le C\sqrt p,\\
+ Z_{i,j}&=0\quad (|i-j|>1).
+ \end{aligned}
+ \tag{9.1}\label{eq:blocks}
+\end{equation}
+The identities concern transported sums with their full multiplicities.
+We may restrict denominators away from $p$ throughout, since both
+directions of every edge act by conjugation integral and invertible
+there.
+
+At level zero the two eigenspaces over a splitting field are mutually
+perpendicular symplectic planes, by self-adjointness, trace zero
+and $D^2=dI$. In the split reduction the stable Lagrangians number
+$(p+1)^2$, one line in each plane. In the nonsplit reduction they
+number $p^2+1$, the lines over the quadratic field, all isotropic
+since $\langle v,Dv\rangle=0$. In the split case a Lagrangian
+containing an eigenline is stable. Indeed the component of its
+second vector in the same symplectic eigenplane must lie in that
+line, by orthogonality. Subtract this component. Hence every line
+in an unstable plane belongs to a unique stable plane, the span of
+$v,Dv$ for a generator $v$. This holds also in the nonsplit case.
+Exactly $p+1$ stable planes therefore meet an unstable plane in a line.
+
+At $k>0$ put $D'=p^kD$. Its reduction is nonzero and square zero.
+Its rank is even since the form matrix times $D'$ is skew-symmetric.
+Thus its image equals its kernel, a Lagrangian $L_0$ of dimension two.
+A neighbor can go down only at $L_0$, since its lattice $M$ must
+satisfy $D'M\subset pM$. This candidate does go down. Its lattice
+is $D'L+pL$, and $(D')^2L\subset p^2L$. To stay at level at most
+$k$ a plane must be stable under the reduction. A transverse plane
+is impossible. Every plane meeting $L_0$ in a line is stable. For a
+second vector $v$ outside the kernel its image lies in $L_0$ and
+is perpendicular to $v$, so it lies in the intersection line.
+There are $p(p+1)$ such planes by counting the other $p$ planes
+through each line of $L_0$. All remaining $p^3$ go up.
+
+The row and column sums give the bound for $A_k$. Every upper
+vertex has a unique lower neighbor, so $B_k^*B_k$ is multiplication
+by the upward degree divided by $p^3$, with no cross terms. At zero
+subtract the stable count from $(p+1)(p^2+1)$. This gives the first
+two lines of \eqref{eq:blocks}.
+
+\subsection{Comparing the two kinds of edges}\label{sec:edges}
+
+Two distinct $T$ neighbors of one lattice are $Z$ neighbors of each
+other precisely when their planes meet in a line, by the intersection
+index $p$ with the same relative scaling. Such a $Z$ pair has $p+1$
+common $T$ neighbors and a transverse pair has one, also by
+\eqref{eq:squares}. A $Z$ jump of two levels would require $p+1$
+lower neighbors at the upper end, contrary to uniqueness. For a
+level-preserving $Z$ step, the line $pM\bmod pL$ of \secnum{sec:even}
+must be stable under $p^kD\bmod p$. At positive level this gives
+at most $p+1$ lines in the kernel. At zero there are at most
+$2(p+1)$ eigenlines. The $p$ lifts per line and weight $p^{-2}$
+give the bound for $Z_{k,k}$.
+
+Fix $y$ of level $k+1$ and let $u_0$ be its unique lower neighbor.
+At $u_0$ count the level-$k$ neighbors $x$ whose planes meet the
+plane for $y$ in a line. There are $p+1$. For $k=0$ this was proved
+for unstable planes. For $k>0$ the $y$ plane is transverse to the
+kernel plane. Each line of the $y$ plane has a unique perpendicular
+line in the kernel plane by perfect pairing. Together the two lines
+span the required neighbor.
+
+Each such $x$ is a $Z$ neighbor of $y$. Among their $p+1$ common
+$T$ neighbors only $u_0$ has level $k$. The others have level $k+1$
+since $y$ has just one lower neighbor and $x$ has level $k$. Distinct
+$x$ use disjoint sets of these $p$ neighbors by uniqueness of lower
+neighbors. This exhausts the $p(p+1)$ same-level neighbors of $y$
+and all paths through them to level $k$. Another lower $Z$ neighbor
+would require $p+1$ common neighbors of which at most one could be
+$u_0$, so there is none. Thus each lower $Z$ edge occurs with weight
+$p\cdot p^{-3}=p^{-2}$ in $A_{k+1}B_k$. This gives the identity
+and the off-diagonal norm bound.
+
+For $B_0^*Z_{10}$ start at level-zero $u_0$, go to an unstable plane
+$y$ and return by $Z$ to $x$. For a given stable plane $x$ in the
+split case each of its $p-1$ noneigenlines lies in $p$ other planes,
+all unstable. In the nonsplit case this holds for all $p+1$ lines.
+The multiplicity is $p(p-\epsilon)$, giving $\alpha$ after division
+by $p^2$. These counts are at a fixed lifted frame. Changes of
+integral basis at intermediate frames produce the same terminal
+pullback by \secnum{sec:lifts}. This proves \eqref{eq:blocks}.
+The $(2,0)$ block of $TZ=ZT$ now gives
+\begin{equation}
+           A_2B_1B_0=Z_{21}B_0=B_1Z_{10}.
+ \tag{9.2}\label{eq:commuteblocks}
+\end{equation}
+
+\subsection{The cost of a rational splitting}\label{sec:cost}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:split}]
+Choose $M$ such that the least denominator of $D$ is at most $M$ on
+a set of mass $m_0>0$, taking the whole such set. For each $p>M$
+as above restrict the basic marked section to the set where the
+denominator with its $p$-part removed is at most $M$. Call the
+result $f$ and put $f_k=\one_k f$. The restriction commutes with
+$T,Z$, so $T^2 f=u_p f$, $Zf=z_p f$, $\|f\|\le1$ and
+$\|f_0\|^2=m_0$. The positive-level sets supporting these restrictions
+are disjoint for distinct $p$, since each denominator in them has
+just one prime divisor larger than $M$. Thus we can choose good
+primes tending to infinity for which
+\begin{equation}
+                   \sqrt p\,\|f-f_0\|\longrightarrow0 .
+ \tag{9.3}\label{eq:small}
+\end{equation}
+Otherwise the sum of the positive-level squared norms would diverge
+by $\sum_p1/p=\infty$. Indeed the products of $(1-1/p)^{-1}$ over
+initial sets of primes dominate the partial harmonic sums, and
+$-\log(1-1/p)\le 2/p$.
+
+The zero block of $Zf=z_p f$ gives $|z_p|=O(1)$ by \eqref{eq:blocks}.
+The first block gives $\|Z_{10}f_0\|=o(1)$ since the other terms
+cost at most $C\sqrt p\,\|f-f_0\|$. Hence $\|A_0f_0\|=o(1)$ by
+$B_0^*Z_{10}=\alpha A_0$. Put $g=Tf$. The tridiagonal estimates
+and \eqref{eq:small} give, in norm,
 \[
- u_1^2+u_2^2\ge \frac{c(m_0)}p .
+ g_0=o(1),\qquad g_1=B_0 f_0+o(1),\qquad g_2,g_3=o(1),\qquad
+ \|g\|=O(1).
 \]
-The positive-level sets with away denominator at most $M$ are
-disjoint for distinct $p>M$, since another such prime in the
-denominator would exceed $M$. The products of $(1-1/p)^{-1}$ over
-initial sets of primes dominate the partial harmonic sums. Since
-$-\log(1-1/p)\le 2/p$, the series $\sum_p 1/p$ diverges. Summing the
-lower bounds therefore contradicts finiteness of mass. This excludes
-the block-symplectic splitting even for unbounded local parameters.
-The argument requires no bound on $|t_p|$ before the level-zero
-equation.
+Consequently $u_p=\|g\|^2/\|f\|^2=O(1)$. The second level of
+$Tg=u_p f$ reads
+\[
+                 B_1g_1+A_2g_2+B_2^*g_3=u_p f_2 .
+\]
+Pair with $v=B_1B_0f_0$, whose squared norm is $\beta m_0$.
+The first pairing is $\beta m_0+o(1)$. The middle pairing is $o(1)$
+because $A_2$ is self-adjoint and
+$A_2v=B_1Z_{10}f_0$ by \eqref{eq:commuteblocks}. All remaining
+terms give $o(1)$. This contradicts $\beta\to1$ and $m_0>0$.
 \end{proof}
 
 \section{Entropy after conditioning on an expanding leaf measure}\label{sec:entropy}
@@ -1565,7 +2197,9 @@ the comparisons hold on every common centered ball on which the
 charts follow the same group translation.
 
 For almost every $x$, recurrence gives arbitrarily large $n$ with
-$T_0^{-n}x$ in a fixed smaller box. The translated boxes then contain
+$T_0^{-n}x$ in a fixed smaller box. Such an $x$ has no nonidentity period in $U$,
+since a period would contract to a nonidentity period arbitrarily
+near the identity in a fixed injective box. The translated boxes then contain
 arbitrarily large centered balls on the plaque because inverse dilation
 contracts compact sets. Normalize compatible restrictions by the open
 unit ball once it fits and construct $\Phi$ by exhaustion. Choosing
@@ -1660,7 +2294,7 @@ flow segments give global invariance. The same argument applies on
 further conditioning by invariant labels, including time-ergodic
 decomposition, by plaque constancy in \secnum{sec:leaves}. Countable
 dense $C^1$ tests suffice. We use no inheritance of the lifted equations
-by those ergodic components. Section~\ref{sec:averages} supplies the
+by those ergodic components. Section~\ref{sec:averages} gives the
 ergodic decomposition.
 
 \subsection{Incompatible conditional entropies for the zero subspace}\label{sec:zero}
@@ -1803,7 +2437,9 @@ continuous tests and rational times.
 
 \subsection{Averages}\label{sec:averages}
 
-We need averages over vector groups, including a real split diagonal
+In the arguments on $X$ through \secnum{sec:walls}, $N$ denotes
+a real averaging subgroup. We need averages over vector groups,
+including a real split diagonal
 time or plane in logarithmic coordinates, and the three-dimensional
 Heisenberg group. Use dilations $\delta_R$ multiplying vector
 coordinates by $R$. On the Heisenberg group take coordinates $(a,b,c)$
@@ -2420,81 +3056,227 @@ one-dimensional $\soi(Q)$, which commutes with itself and with
 $\frs$. Diagonalizing $Q$ shows that a generator has nonzero scalar
 square. This is the skew case of Proposition~\ref{prop:split}.
 
-\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:que}]
 These contradictions exhaust the two wall configurations. The real
 coordinate changes in each argument depend only on the fixed label,
 so the rational marks are fixed when the lifted equations are used.
 We have made no assertion that a single time-ergodic component inherits
 those equations.
+Together with Proposition~\ref{prop:full}, this proves that a
+probability on $X$ with the lifted equations, finite logarithmic
+moment and either time in \eqref{eq:walls} is $m$.
 
-Every subsequence is tight with the required logarithmic moments by
-\eqref{eq:tail}. Sections~\ref{sec:packets} and~\ref{sec:lifts}
-give an invariant probability and the lifted equations on each
-further limiting subsequence. The regular case follows from
-Proposition~\ref{prop:full}, and the two wall cases just proved
-give the same Haar probability. Projection to $Y$ and uniqueness
-of subsequential limits give the asserted convergence for the
-entire sequence. Thus $\lambda=c=1$.
+\section{The finite cover and the compact representation}\label{sec:return}
+
+\subsection{Haar probability on every sheet}\label{sec:sheets}
+
+Fix a converging packet subsequence. By Sections~\ref{sec:packets}
+and~\ref{sec:lifts}, for almost every momentum the conditional trace
+law rotated to the ordered diagonal projects to a probability on $X$
+with the lifted equations, the logarithmic moment bound and at least
+one of the times in \eqref{eq:walls}. By
+Sections~\ref{sec:paths}--\ref{sec:walls} its projection is $m$.
+Every probability on $X_H$ projecting to $m$ is dominated by
+$[\Gamma:H]m_H$. Indeed on each finite fiber it is bounded by counting
+measure. Thus the rotated conditional probability has a bounded
+density upstairs invariant by the indicated time.
+
+Haar probability on $X_H$ is ergodic for either time. In the right
+unitary representation on $L^2(m_H)$, translations are strongly
+continuous by compact continuous approximation. If a vector is time
+invariant and a root group contracts in either time direction, the
+norm of its difference from a translate equals the difference norm
+for the contracting conjugates, hence vanishes. For Klingen time
+this gives all roots except $\pm2x_2$. Bracketing the short roots
+$-x_1+x_2$ and $x_1+x_2$ gives $2x_2$, and their negatives give the
+opposite. For Siegel time it gives all roots except $\pm(x_1-x_2)$.
+Bracket $2x_1$ with $-x_1-x_2$ and take opposites as in
+\secnum{sec:full}. Opposite long roots give the diagonal.
+By the product and commutator limits the stabilizer of the vector has
+the whole Lie algebra, hence equals $G$ by connectedness.
+A $G$-invariant $L^2$ function is constant almost everywhere, as is
+seen by convolving on the right with a smooth compactly supported
+probability kernel to obtain a smooth representative fixed by the
+transitive action.
+
+Consequently the rotated conditional trace probability is $m_H$,
+and so is the original one. Each conditional matrix entry has bounded
+density relative to this probability and is invariant entrywise by
+\secnum{sec:flows}. The same argument makes those densities constant
+in $g$. We have therefore obtained
+\[
+             \dd\rho(g,\xi)=\dd m_H(g)\,M(\xi)\dd\omega(\xi),
+             \qquad M(\xi)\ge0,\quad\tr M(\xi)=1 .
+\]
+This argument uses the finite degree of the cover. It requires neither
+normality of $H$ nor a choice of basis in an old space.
+
+\subsection{Polarization and branching at the walls}\label{sec:branch}
+
+By packet covariance,
+$M(k\xi k^{-1})=\tau(k)M(\xi)\tau(k)^*$ almost everywhere for each
+$k\in K$. Thus
+\[
+          l\longmapsto\tau(l)^*M(l\Lambda l^{-1})\tau(l)
+\]
+is invariant almost everywhere under each left translation of $K$.
+Fubini makes it a single matrix $B$ almost everywhere. Right
+translations by elements of $K_0$ give commutation with $\tau(K_0)$,
+proving \eqref{eq:polarization}. Integrating over $\xi$ averages
+$\tau(l)B\tau(l)^*$ to $I_V/d_\tau$ by irreducibility and trace one.
+The marginal comparison in \secnum{sec:packets} gives
+\eqref{eq:spatial} along the subsequence. Tightness gives such a
+further subsequence from every subsequence. Thus the full sequence
+converges, including against bounded continuous tests by compact
+exhaustion.
+
+The possible commutants in \eqref{eq:polarization} follow from the
+stabilizer of the ordered diagonal. Identify $K$ with $\mathrm{U}(2)$
+by the complex structure of the two symplectic planes. In the model
+$\Sym^m\otimes\det^b$ the restrictions are as follows.
+\begin{itemize}
+\item At a regular momentum the positive real eigenlines determine
+their negative partners. The stabilizer consists of independent
+signs, with characters $(m-i+b,i+b)$ reduced modulo two, possibly
+repeated.
+\item On the Klingen wall the kernel is a complex line. The group
+is $\mathrm{O}(1)\times\mathrm{U}(1)$ with distinct characters
+$(m-i+b\bmod 2,i+b)$.
+\item On the Siegel wall the positive eigenspace is a real plane
+and $\mathrm{O}(2)$ acts on it and on its partners in the same way.
+In circular vectors $e_1\pm\ii e_2$ the rotation weights are
+$m,m-2,\ldots,-m$. Reflection fixing the first axis exchanges
+opposite weights and contributes $(-1)^b$. Each nonzero pair gives
+an irreducible two-dimensional type since the distinct circle
+characters are exchanged. If $m$ is even the remaining line has
+reflection sign $(-1)^b$.
+\end{itemize}
+These formulas follow from the monomials of \secnum{sec:types}.
+There can thus be nontrivial polarization blocks at one momentum.
+
+\paragraph{Ordered frames at finite energy.}
+Take the symmetric part of $\xi$ and choose measurably a $k(\xi)\in K$
+putting it into the prescribed order, using projection and
+orthogonalization to choose eigenvectors. For a continuous compactly
+supported frame test $a$, define the ordered matrix measure by
+\[
+ \int_{X_H\times\frg}\int_{K_0}
+   a(gk(\xi)l)\,\tau(k(\xi)l)^*\dd\rho_h(g,\xi)
+                   \tau(k(\xi)l)\dd l ,
+\]
+where $\mathrm{d}l$ is Haar probability on the stabilizer of the
+\emph{limiting} diagonal. Along any sequence of momenta approaching
+a point of the limiting shell, every limit of the diagonalizers
+diagonalizes that momentum in order. Any two limits differ on the
+right by $K_0$. Thus the averaged test has a unique limit there by
+compactness. To pass to weak limits, restrict to a compact set,
+extend the continuous restriction from the shell, and use the
+uniformly small error near its compact part and vanishing mass off
+its neighborhoods. Tightness controls the discarded part.
+Equation~\eqref{eq:polarization} and right Haar invariance now give
+$B\dd m_H$ for the ordered measure and $m_H$ for its trace. This
+also covers eigenspaces merging at either wall.
+
+\subsection{Scalar vectors in an isotypic space}\label{sec:scalar}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:que}]
+For a fixed scalar coordinate of an irreducible section, the
+normalized conclusion follows from \eqref{eq:spatial} and
+\eqref{eq:schur}. More generally let $\varphi$ be any normalized
+smooth scalar cuspidal joint vector of the fixed right isotypic
+type, allowing sums across copies with the same equations. Use
+\[
+                     f(g)(k)=\varphi(gk)
+\]
+with values in the finite-dimensional span of the matrix entries
+of that $K$ representation, with its $L^2(K)$ norm. For a finite
+isotypic sum the orbit maps have those coefficient functions after
+application of a linear functional. For the Hilbert space closure,
+Fubini and right invariance first give membership almost everywhere
+and smoothness then gives it everywhere. The transformation law uses
+the left regular representation on that coefficient space, a sum of
+equal contragredient types by left multiplication on each column.
+The compact Casimir is fixed. The differential and Hecke equations
+hold there by commutation with right translations and the integrated
+squared norm is one.
+
+The proof through \secnum{sec:sheets} therefore still gives, on a
+convergent subsequence, spatial matrix limit $C\dd m_H$ for a constant
+positive matrix $C$. Apply the fixed evaluation functional at the
+identity on both sides. The resulting limit of
+$|\varphi|^2\dd m_H$ has mass one by tightness and normalization,
+hence equals $m_H$. This includes all cross terms. When the absolute
+value of a scalar function is not $K$-invariant, its base probability
+is the pushforward, equivalently the right $K$ average. For sections
+the squared norm descends directly. In all cases the surviving mass
+and Haar proportion are $\lambda=c=1$.
 \end{proof}
 
 \appendix
 \section{Obstructions and scope}\label{sec:appendix}
 
-\subsection{What a CAP example can show}
+\subsection{Fixed level and fixed type}
 
-Three questions should be distinguished.
-\begin{enumerate}
-\item Can local roots grow as fast as the square root of the prime?
-\item Can a particular Hecke amplifier or matrix count fail?
-\item Is there a sequence of the specified spherical cusp forms with
-a non-Haar quantum limit?
-\end{enumerate}
-There are explicit local obstructions for the first two questions.
-Neither gives a CAP counterexample to quantum unique ergodicity.
-Theorem~\ref{thm:que} includes CAP forms under the same simultaneous
-eigenfunction and cuspidality hypotheses. Holomorphic Siegel modular
-forms of growing scalar weight, for example, have a different right
-$K$-type from the functions on the fixed space considered here.
+The test spaces in Theorem~\ref{thm:que} are fixed. At primes dividing
+$N$ the choice of a local vector is unrestricted. A varying-level
+problem must specify how tests on different quotients are compared.
+An estimate saving only a power of the level gives no decay as
+$E\to\infty$ with $N$ fixed. Here the threshold in \secnum{sec:tails}
+depends on the excluded primes and the density bound in
+\secnum{sec:sheets} uses the covering degree. Likewise a sequence of
+holomorphic forms of growing weight changes the compact Casimir.
+The conclusion $\lambda=c=1$ excludes neither the existence of CAP
+representations nor singular limiting spectral directions.
 
-In our normalization the reciprocal spin polynomial is
+\subsection{The sign and the level action}
+
+An integral multiplier-$p$ matrix after division by $\sqrt p$ generally
+lies outside the rational symplectic group. Its level marking must be
+handled before normalization. Even a scalar square on an eigenspace
+need not give a scalar square root there. The two-coordinate exchange
+has square $I$ and takes the first coordinate vector to the second.
+In \secnum{sec:level} the two successive bit flips implement $S_{pI}$.
+The inverse flips cancel this central action in $P_a$, so
+$P_{ca}=P_a$ for every allowed positive scalar $c$. Keeping the zero
+components as well is important when forming the Gram data of
+\secnum{sec:lifts}.
+
+At $p\mid N$, $\diag(p,p,1,1)$ is singular modulo $p$. Its adjoint
+has nonzero reduction but their product reduces to zero. The putative
+residues $Nj$ all vanish modulo $p$ as well. Both the inverse label
+rule and a list of translations based on these residues would fail.
+Neither is used at those primes.
+
+The two signed summands at one good prime can have a cross term
+on a cusp region even if they are orthogonal globally. Using the
+common polynomial \eqref{eq:evenrec} on the original section avoids
+a loss at every selected prime. The same distinction accounts for
+the equation at level two in \secnum{sec:cost}.
+
+\subsection{Local parameters and vanishing amplifiers}
+
+Write the spin factors as $1-rX$ with $r=x,x^{-1},y,y^{-1}$.
+Putting $A=x+x^{-1}$ and $B=y+y^{-1}$ gives
+$t=A+B$ and $s=2+AB$. Negating both $x,y$ leaves $u=t^2$ and $s$
+unchanged. The local Saito--Kurokawa model $x=\sqrt p$, $|y|=1$
+has
 \[
- 1-tX+sX^2-tX^3+X^4,\qquad s=z+1+p^{-2}.
+                      |t|\ge\sqrt p+1/\sqrt p-2 .
 \]
-For parameters $x,1/x,y,1/y$, writing the factors as $1-xX$ and
-so on, put $A=x+1/x$, $B=y+1/y$. Then
-\[
- t=A+B,\qquad s=2+AB .
-\]
-By direct expansion the Klingen shift polynomial has factor parameters
-$xy,x/y,y/x,1/(xy)$. These identities express the obstruction without
-a global transfer theorem.
+Any uniform bound $Cp^{1/2-\varepsilon}$ with $\varepsilon>0$
+on all roots would exclude this model. In \eqref{eq:cutoff} large
+parameters instead obstruct a large maximizing height. Conversely,
+two reciprocal unit pairs can give $t=0$, for example
+$(\ii,-\ii,\ii,-\ii)$. These local examples make no assertion of
+global realization.
 
-In the usual unramified Saito--Kurokawa model the spin parameters
-include $p^{1/2},p^{-1/2}$ together with $u,u^{-1}$. This violates
-every uniform bound $Cp^{1/2-\varepsilon}$ with $\varepsilon>0$ on
-the largest spin root. For $|u|=1$ one has
-$|t|\ge\sqrt p+1/\sqrt p-2$. Taking $u=1$ gives a repeated unit
-root as well. An argument requiring a strict saving of this kind
-would need to exclude the model or use more information. This local
-calculation is independent of which sequences of archimedean types
-occur globally.
-
-A direct sum of two determinant-one two-dimensional parameters can
-have all four roots of modulus one. For example
-$(\ii,-\ii,\ii,-\ii)$ gives $t=0$, $s=2$. Thus the direct-sum shape
-associated with endoscopy does not entail a violation of Ramanujan.
-Nor is $t=0$ diagnostic of an endoscopic packet. The distinct unit
-pairs with $x=\exp(\pi\ii/4)$ and $y=\exp(3\pi\ii/4)$ give $t=s=0$.
-Here $z=-1-p^{-2}$ and $\omega_2=0$, since
-\[
- t^2=\omega_2+(1+1/p)z+(1+1/p+1/p^2+1/p^3).
-\]
-Thus the balanced choices $W_1,W_2$ can both vanish in the local
-algebra. The fourth step $W_4$ supplies \eqref{eq:alternative}.
-These examples test algebraic implications without asserting that
-particular global families attain the local values. The alternative
-uses no theorem about Howe--Piatetski-Shapiro, Yoshida or
-Saito--Kurokawa packets.
+For $t=s=0$ the spin polynomial is $1+X^4$ and the signed choices
+$T,W_2$ vanish together. The even problem has another obstruction.
+At $t^2=s=1$, $\omega_2,\omega_4$ both tend to zero as $p$ increases.
+For $t=1$ the spin polynomial is $(1+X^5)/(1+X)$, so all four roots
+can be on the unit circle. The third choice $TC_{53}$ has limiting
+eigenvalue one there. All four of its shapes have $b\ge1$, which
+gives the saving in \secnum{sec:flags}. The operator $Z$ alone has
+second parameter zero.
 
 \subsection{Why two cusp regions are used}
 
@@ -2514,7 +3296,7 @@ regions with unique marks.
 
 The input also needs radical cancellation. On a radical-constant
 function all $p+1$ positive Levi branches can add coherently.
-The constant function on the unmarked quotient has $T$ eigenvalue
+The constant function at full level has $T$ eigenvalue
 $(p+1)(p^2+1)/p^{3/2}$. Extending the uniform operator estimate to
 all radical modes would overlook $Q_\infty$. Cuspidality removes
 this summand in the cutoff problem. In the rational-mark problem
@@ -2531,14 +3313,19 @@ diagonalized there. Bounding all cross terms in absolute value
 would discard the cancellation in the square of the finite sum
 of twisted translations. Section~\ref{sec:modes} uses the exact
 central characters.
+At two primes the left reduction of horizontal coordinates changes
+the central offset, as in \secnum{sec:parabolic}.
 
 In the cutoff argument $U$ evaluates at gap $pD$ and $B$ at $D/p$.
 In a normalized level basis an input at height $p^h$ moves to height
 $p^{h-1}$ under $U$. Output at threshold $Rp^j$ under $B^i$ sees
 input at $Rp^{j-i}$. It is this direction that requires the positive
-power in $w_{p,i}=|c_i|^2p^{+\sigma i}$ in \secnum{sec:tails}.
+power in $w_{p,i}=|c_i|^2 p^{+\sigma i}$ in \secnum{sec:tails}.
+Indeed $|c_i/c_j|^2 p^{\sigma(i-j)}=w_{p,i}/w_{p,j}$. Reversing
+the exponent in the weight would leave $p^{2\sigma(i-j)}$ after
+the multiplicity estimate.
 An unrestricted constant bound on output multiplicity would also
-fail. If all $N$ coordinates of $e'$ are at least $i$, all can be
+fail. If all $n$ coordinates of $e'$ are at least $i$, all can be
 candidates for reversing an $i$-step when $j=0$. The weighted estimate
 uses the counts of occupied input levels.
 
@@ -2569,6 +3356,12 @@ would lose the required saving. Section~\ref{sec:split} uses the
 equations at the first denominator levels and the divergent prime
 harmonic sum.
 
+Here the identities $A_{k+1}B_k=Z_{k+1,k}$ and
+$B_0^*Z_{10}=\alpha A_0$ count paths to each individual endpoint.
+The bound $\|A_2\|\ll\sqrt p$ alone does not imply $A_2g_2=o(1)$
+from $g_2=o(1)$. Moving $A_2$ onto $B_1B_0f_0$ gives $B_1Z_{10}f_0$
+by \eqref{eq:commuteblocks}, which tends to zero.
+
 Reducible characteristic polynomials belong to rational matrices
 acting as branches of the correspondence. Every eigenfunction in the
 same space sees those same branches. A condition on the automorphic
@@ -2593,10 +3386,29 @@ just one $\SL_2$ containing the original diagonal. The additional
 orbit and rationality conclusions from the shearing comparisons
 are essential to the proof.
 
-\paragraph{Scope of the computations.}
-The accompanying \texttt{verify.py} checks finite identities only.
-It does not verify analytic estimates, measure disintegrations,
-limiting arguments, or the theorem.
+\subsection{Polarization at one momentum}
+
+At a regular diagonal in $\Sym^2$, the first and last monomials
+have equal sign characters. The rank-one projection onto their sum
+commutes with both signs. On the Siegel wall the zero circle weight
+is a separate line. Such matrices illustrate the covariance allowed
+in \eqref{eq:polarization}, without asserting spectral realization.
+The spatial matrix becomes scalar after averaging. Neither a vanishing
+coordinate at one rotation nor the absence of a specified Fourier
+order detects absence of a whole type.
+
+\subsection{Scope of the finite checks}
+
+The accompanying \texttt{verify.py} compares the two parabolic
+lists at $2,3,5$, tests paths and local divisor changes, and verifies
+polynomial identities by exact arithmetic. It checks the two shift
+directions through degree eight, central phases, mixed-prime left
+cosets, level permutations, denominator transitions, compact
+branching, root brackets and shear identities. For the two starting
+tensors at $3$ the first positive level is exhaustive. Higher levels
+and the first level at $5$ are sampled. The checks do not establish
+universal counts, analytic estimates, disintegration, tightness,
+entropy or the limiting theorem.
 
 \section*{Author Contributions / AI Disclosure}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
@@ -2613,6 +3425,12 @@ S.~Brooks and E.~Lindenstrauss,
 Joint quasimodes, positive entropy, and quantum unique ergodicity,
 \emph{Invent. Math.} \textbf{198} (2014), no.~1, 219--259.
 
+\bibitem{BMP26}
+F.~Brumley, S.~Marshall, J.~Matz and C.~Peterson,
+Quantum ergodicity in the Benjamini--Schramm limit for locally symmetric
+spaces, preprint (2026),
+\href{https://arxiv.org/abs/2604.01075v1}{arXiv:2604.01075v1}.
+
 \bibitem{EKL}
 M.~Einsiedler, A.~Katok and E.~Lindenstrauss,
 Invariant measures and the set of exceptions to Littlewood's conjecture,
@@ -2623,6 +3441,18 @@ M.~Einsiedler and E.~Lindenstrauss,
 Symmetry of entropy in higher rank diagonalizable actions and measure
 classification, \emph{J. Mod. Dyn.} \textbf{13} (2018), 163--185.
 \href{https://arxiv.org/abs/1803.07762}{arXiv:1803.07762}.
+
+\bibitem{GP}
+C.~Guo and Y.~Peng,
+Beyond quantum unique ergodicity: the level aspect,
+preprint (2026),
+\href{https://arxiv.org/abs/2612.33993v1}{arXiv:2612.33993v1}.
+
+\bibitem{HT}
+P.~Humphries and J.~Thorner,
+New variants of arithmetic quantum ergodicity,
+preprint (2024), revised 2025,
+\href{https://arxiv.org/abs/2403.14591v2}{arXiv:2403.14591v2}.
 
 \bibitem{JLS}
 J.~J\"a\"asaari, S.~Lester and A.~Saha,
@@ -2654,6 +3484,21 @@ Q.~Peng and P.~Wu,
 \emph{Arithmetic quantum unique ergodicity on the full-level split
 $\mathrm{SL}_3$ quotient}, Zenodo (2027).
 \href{https://doi.org/10.5281/zenodo.25864054}{doi:10.5281/zenodo.25864054}.
+
+\bibitem{PWSp4}
+Q.~Peng and P.~Wu,
+\emph{Arithmetic quantum unique ergodicity for spherical Siegel--Maass
+cusp forms on $\mathrm{Sp}_4(\mathbb{Z})\backslash
+\mathrm{Sp}_4(\mathbb{R})/\mathrm{U}(2)$},
+v1.0.0, Zenodo (2027).
+\href{https://doi.org/10.5281/zenodo.25865540}{doi:10.5281/zenodo.25865540}.
+
+\bibitem{PWtypes}
+Q.~Peng and P.~Wu,
+\emph{Arithmetic quantum unique ergodicity on congruence quotients
+of $\SL_3(\mathbb{R})$ for arbitrary $\mathrm{SO}(3)$ types},
+Zenodo (2027).
+\href{https://doi.org/10.5281/zenodo.25865611}{doi:10.5281/zenodo.25865611}.
 
 \bibitem{Rat}
 M.~Ratner,
@@ -2694,6 +3539,12 @@ Amer. Math. Soc., Providence, RI, 2019, 171--197.
 K.~Soundararajan,
 Quantum unique ergodicity for $\SL_2(\mathbb{Z})\backslash\mathbb{H}$,
 \emph{Ann. of Math.} (2) \textbf{172} (2010), no.~2, 1529--1538.
+
+\bibitem{Thorner}
+J.~Thorner,
+Effective quantum unique ergodicity for Hecke--Maass newforms and
+Landau--Siegel zeros, preprint (2022),
+\href{https://arxiv.org/abs/2201.01768v1}{arXiv:2201.01768v1}.
 
 \end{thebibliography}
 \end{document}

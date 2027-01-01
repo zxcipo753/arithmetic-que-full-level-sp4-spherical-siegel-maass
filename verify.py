@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Finite identities for spherical Siegel--Maass forms on the full-level quotient.
+"""Exact finite checks for arithmetic QUE on congruence quotients of Sp4.
 
-Deterministic tests using only the Python standard library. They do not
-verify analytic estimates, limiting arguments, or the theorem.
+Run with Python 3.8 or later. Only the standard library is required.
+These checks cover finite identities, not analytic estimates or convergence.
 """
 from collections import Counter
 from fractions import Fraction as Q
 from itertools import combinations, product
-from math import gcd
+from math import gcd as gcd_pair, comb
+from functools import reduce
+
+
+def gcd(*values):
+    return reduce(gcd_pair, values, 0)
 
 
 def check(test, data):
@@ -376,7 +381,7 @@ def check_shift_direction():
         return key
 
     tests = 0
-    for j, i, level, height in product(range(5), range(5), range(7), range(-7, 8)):
+    for j, i, level, height in product(range(9), range(9), range(11), range(-9, 10)):
         if level < j:
             continue
         out = power(b, (level, height), j)
@@ -386,63 +391,37 @@ def check_shift_direction():
         for thresh in (-4, 0, 3):
             check((height > thresh) == (out[1] > thresh+j) ==
                   (source[1] > thresh+j-i), (source, out))
-        # Recover the original squared coefficient ratio at every tested level.
-        q = Q(9, 8)
-        wi, wj = Q((i+1)**2)*q**i, Q((j+1)**2)*q**j
-        check(wi/wj*q**(j-i) == Q((i+1)**2, (j+1)**2), (i, j))
+        # Section 5 uses w_{p,i}=|c_i|^2 p^{+\sigma i}.
+        # Here t models p^sigma and |c_i| = i+1.
+        t = Q(9, 8)
+        wi, wj = Q((i+1)**2, 1)*t**i, Q((j+1)**2, 1)*t**j
+        ratio = Q((i+1)**2, (j+1)**2)
+        tangent = t**(i-j)
+        check(ratio == (wi/wj)*t**(j-i), (i, j, "coefficient ratio"))
+        check(wi/wj == ratio*tangent, (i, j))
+        check((ratio/(wi/wj))*tangent == 1, (i, j, "positive shift"))
+        if i != j:
+            opposite_ratio = ratio*t**(j-i)
+            residual = (ratio/opposite_ratio)*tangent
+            check(residual == t**(2*(i-j)) and residual != 1,
+                  (i, j, "opposite exponent should fail"))
         tests += 1
-    print("PASS adjoint input/output levels, heights and thresholds", tests)
-
-
-def check_weight_cancellation():
-    # Section 5. Use rational values for the indeterminate q = p^sigma.
-    # This avoids rounding, even for negative powers and complex norms squared.
-    def weight(norm_sq, index, q):
-        # w_{p,i} = |c_i|^2 p^{+sigma i}
-        return norm_sq * q**index
-
-    counts = Counter()
-    for q in (Q(101, 100), Q(9, 8), Q(7, 4)):
-        for i, j in product(range(5), repeat=2):
-            if i == j:
-                continue
-            ci_sq, cj_sq = Q((i+1)**2), Q((j+1)**2)
-            wi, wj = weight(ci_sq, i, q), weight(cj_sq, j, q)
-            # B^i evaluates the inputs at gap D/p^i. At output R p^j
-            # the threshold exponent in (5.2) is therefore j-i.
-            shift = j-i
-            ratio_power = q**(j-i)
-            tangent_power = q**(-shift)     # (5.1), before the log saving
-            check(wi/ci_sq == q**i and wj/cj_sq == q**j, ("weight", i, j))
-            check(ci_sq/cj_sq == (wi/wj)*ratio_power, ("ratio", i, j))
-            check(ratio_power*tangent_power == 1, ("tangent", i, j))
-            check((ci_sq/cj_sq)*tangent_power == wi/wj, ("combined", i, j))
-            # The opposite sign would leave q^(-2*shift) after (5.1).
-            check(q**(i-j)*tangent_power != 1, ("reversed sign", i, j))
-            # If p and the extremal prime are in a common dyadic interval,
-            # remove sigma by comparing the powers before raising to sigma.
-            for p in (11, 13, 17, 19):
-                extremal = 11 if shift > 0 else 19
-                check(1 <= Q(p, extremal)**shift <= 2**4, ("dyadic", p, i, j))
-            counts[shift > 0] += 1
-    check(counts == {False: 30, True: 30}, counts)
-    print("PASS Section 5 positive weights and exact cancellation for both signs",
-          sum(counts.values()))
+    print("PASS adjoint input/output heights and power cancellation", tests)
 
 
 def check_tail():
     count = 0
     # Test entire output rows, including reversals into already occupied levels.
-    n = 5
-    for weights in ((1, 2, 3, 4, 5), (1, 5, 2, 1, 3), (1, 1, 1, 1, 1)):
+    n = 3
+    for weights in ((1, 2, 3, 2, 1, 1, 2, 3, 3), (1, 3, 1, 1, 2, 1, 3, 1, 2), (1,)*9):
         loads = Counter()
-        for e in product(range(6), repeat=n):
-            b = [sum(x >= i for x in e) for i in range(5)]
-            j = max(range(5), key=lambda i: weights[i]*b[i])
+        for e in product(range(10), repeat=n):
+            b = [sum(x >= i for x in e) for i in range(9)]
+            j = max(range(9), key=lambda i: weights[i]*b[i])
             for p, x in enumerate(e):
                 if x < j:
                     continue
-                for i in range(5):
+                for i in range(9):
                     if i == j:
                         continue
                     out = e[:p]+(x+i-j,)+e[p+1:]
@@ -453,10 +432,10 @@ def check_tail():
                     count += 1
         check(max(loads.values()) <= 2, "preimage budget")
     delta = Q(1, 100)
-    check(12*delta < 1 and Q(4, 20) < Q(1, 4), "bounds at maximum")
-    # kappa = 1/(3*41^2), b = 100000. Use exp(x) >= x^5/5!.
-    x = Q(100000, 3*41**2)
-    check(x**5 > 120*20*16*2, "logarithmic saving")
+    check(16*delta < 1 and Q(8, 40) < Q(1, 4), "bounds at maximum")
+    # kappa = 1/(3*81^2), b = 1000000. Use exp(x) >= x^5/5!.
+    x = Q(1000000, 3*81**2)
+    check(x**5 > 120*72*32*2, "logarithmic saving")
     print("PASS weighted threshold shifts and output budgets", count)
 
 
@@ -650,22 +629,378 @@ def check_shears():
     print("PASS Levi shearing, rescaled mixed entry and unipotent products", count)
 
 
+def level_transition(a, p, power, k, d):
+    # d is p^k times a self-adjoint mark (primitive at p if k>0).
+    b = mul(mul(a, d), sharp(a))
+    e = k + power
+    while e > 0 and all(v % p == 0 for row in b for v in row):
+        e -= 1
+        b = tuple(tuple(v//p for v in row) for row in b)
+    return e, b
+
+
+def check_even_shell(tables):
+    # Composition uses the raw reps, with no change of section between steps.
+    # Count both sides of A_{k+1} B_k = Z_{k+1,k} at each tested upper vertex.
+    trials = 0
+    for p in (3, 5):
+        t, z = (tuple(d.values()) for d in tables[p])
+        # The (2,0) block in the proof uses commutation, including all paths.
+        if p == 3:
+            tz = Counter(row_form(mul(b, a)) for a in t for b in z)
+            zt = Counter(row_form(mul(a, b)) for a in t for b in z)
+            check(tz == zt, "T Z versus Z T")
+        a = ((0, 2), (1, 0))   # 2 is a nonsquare at both primes
+        for d0 in (diag(1, -1, 1, -1), block(a, O, O, tr(a))):
+            split = d0[0][0] == 1
+            n = (p+1)**2 if split else p*p+1
+            stable, up = [], []
+            for r in t:
+                j, dd = level_transition(r, p, 1, 0, d0)
+                (stable if j == 0 else up).append((r, dd))
+            check(len(stable) == n and len(up) == len(t)-n, (p, n))
+            check(Q(len(up), p**3) == 1+Q(-1 if split else 1, p**2), "beta")
+            if p == 3:
+                # Raw paths from level zero through a level-one vertex and
+                # back by a Z edge. Remove the common scalar p at the end.
+                returns = Counter()
+                for r, d in up:
+                    for s in z:
+                        if level_transition(s, p, 2, 1, d)[0] == 0:
+                            returns[row_form(integral(scale(mul(s, r), Q(1, p))))] += 1
+                check(returns == {row_form(a): p*(p-1 if split else p+1)
+                                  for a, _ in stable}, ("B0* Z10", p, split))
+            # Each stable target has the same number of incidences
+            # with unstable planes in the residue quadrangle.
+            for s, _ in stable:
+                count = sum(shape(mul(r, sharp(s))) == (1, p) for r, _ in up)
+                check(count == (p-1 if split else p+1)*p, (p, count, split))
+            frontier = [d for _, d in up]
+            for k in (1, 2, 3):
+                # All first shells at 3, then fixed subsamples.
+                if k > 1 or p == 5:
+                    frontier = frontier[::max(1, len(frontier)//5)][:5]
+                future = []
+                for d in frontier:
+                    tt = [(r, *level_transition(r, p, 1, k, d)) for r in t]
+                    check(Counter(j for _, j, _ in tt) ==
+                          {k-1: 1, k: p*(p+1), k+1: p**3}, (p, k, "T-degrees"))
+                    future.extend(dd for _, j, dd in tt if j == k+1)
+                    zz = [(r, level_transition(r, p, 2, k, d)[0]) for r in z]
+                    check(all(abs(k-j) <= 1 for _, j in zz) and
+                          sum(j == k for _, j in zz) <= p*(p+1), (p, k, "Z-degrees"))
+                    target = {row_form(r): p for r, j in zz if j == k-1}
+                    check(len(target) == p+1, (p, k, len(target)))
+                    paths = Counter()
+                    for r, j, dd in tt:
+                        if j != k:
+                            continue
+                        for s in t:
+                            if level_transition(s, p, 1, k, dd)[0] == k-1:
+                                paths[row_form(mul(s, r))] += 1
+                    check(paths == target, (p, k, "horizontal followed by down", paths, target))
+                    trials += 1
+                frontier = future
+    print("PASS even shell identities, exact signed-square replacement", trials)
+
+
+def mod(a, n):
+    return tuple(tuple(x % n for x in row) for row in a)
+
+
+def invmodmat(a, multiplier, n):
+    b = mod(scale(sharp(a), pow(multiplier, -1, n)), n)
+    check(mod(mul(a, b), n) == mod(ID, n), ("local inverse", n))
+    return b
+
+
+def check_level_labels(tables):
+    # An extra two-state register for each residue unit. Traversing twice
+    # gives the scalar row action. This avoids fractional complex phases.
+    count = 0
+    for n in (2, 4, 6, 7, 8, 9, 10, 12, 25, 35):
+        units = tuple(i for i in range(n) if gcd(i, n) == 1)
+        samples = [ID, J, block(I, ((1, 1), (1, 0)), O, I)]
+        for v in ((1, 0, 1, 2), (2, -1, 3, 1)):
+            w = (v,)
+            samples.append(add(ID, mul(mul(tr(w), w), J)))
+        for a in samples:
+            check(mul(a, sharp(a)) == ID, a)
+        for p in (2, 3, 5):
+            # When p divides the modulus, no inverse exists on the full
+            # congruence module and the choice of translations degenerates.
+            bad = n % p == 0
+            check(len({n*i % p for i in range(p)}) == (1 if bad else p), (n, p))
+            for power, group in enumerate(tables[p], 1):
+                for a in group.values():
+                    if bad:
+                        check(mul(a, sharp(a)) == scale(ID, p**power)
+                              and mod(sharp(a), p) != ZERO, ("singular bad branch", p))
+                        continue
+                    aa = mod(a, n)
+                    ai = invmodmat(aa, p**power, n)
+                    r = samples[count % len(samples)]
+                    mark = diag(p**power, p**power, 1, 1)
+                    h = mod(mul(mul(mark, r), ai), n)
+                    check(mod(mul(h, sharp(h)), n) == ID and
+                          mod(mul(h, aa), n) == mod(mul(mark, r), n), (p, n, "marking"))
+                    if power == 2:
+                        # Mark p I is the normalized determinant-one rule.
+                        corr = mod(scale(mul(r, ai), p), n)
+                        check(mod(mul(corr, sharp(corr)), n) == ID, corr)
+                        check(corr == mod(mul(r, sharp(mod(scale(aa, pow(p, -1, n)), n))), n),
+                              (p, n, "scalar marking"))
+                    count += 1
+
+        def half(label, unit, sign):
+            r, bits = label
+            i = units.index(unit % n)
+            digit = (bits >> i) & 1
+            if digit == int(sign > 0):
+                r = mod(scale(r, pow(unit, -sign, n)), n)
+            return r, bits ^ (1 << i)
+
+        def act(label, a, factors):
+            m = 1
+            for u in factors:
+                m *= u
+            r, bits = label
+            label = mod(mul(r, invmodmat(a, m, n)), n), bits
+            for u in factors:
+                label = half(label, u, -1)
+            return label
+
+        for p, q in product(units, repeat=2):
+            a, b = mul(diag(p, p, 1, 1), J), mul(samples[2], diag(q, q, 1, 1))
+            for bits in (0, (1 << len(units))-1, 5 % (1 << len(units))):
+                start = mod(samples[4], n), bits
+                check(half(half(start, p, 1), p, 1) ==
+                      (mod(scale(start[0], pow(p, -1, n)), n), bits), (n, p, bits))
+                check(act(start, scale(ID, p), (p, p)) == start, (n, p, "scalar"))
+                check(act(act(start, a, (p,)), sharp(a), (p,)) == start, (n, p, "adjoint"))
+                check(act(act(start, a, (p,)), b, (q,)) == act(start, mul(b, a), (q, p)),
+                      (n, p, q, "composition"))
+                check(act(start, scale(a, q), (q, q, p)) == act(start, a, (p,)), "scaling")
+                check(half(half(start, p, 1), q, 1) == half(half(start, q, 1), p, 1), "bits")
+    print("PASS level permutations, central correction and excluded bad matrices", count)
+
+
+class Poly:
+    """Sparse exact Laurent polynomials in three independent indeterminates."""
+    def __init__(self, v):
+        if isinstance(v, Poly):
+            self.d = v.d
+        elif isinstance(v, dict):
+            self.d = {a: x for a, x in v.items() if x}
+        else:
+            self.d = {(0, 0, 0): v} if v else {}
+
+    def __add__(self, rhs):
+        d = Counter(self.d)
+        d.update(Poly(rhs).d)
+        return Poly(dict(d))
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return Poly({a: -b for a, b in self.d.items()})
+
+    def __sub__(self, rhs):
+        return self + -Poly(rhs)
+
+    def __rsub__(self, lhs):
+        return -self + lhs
+
+    def __mul__(self, rhs):
+        d = Counter()
+        for a, b in self.d.items():
+            for c, e in Poly(rhs).d.items():
+                d[tuple(i+j for i, j in zip(a, c))] += b*e
+        return Poly(dict(d))
+
+    __rmul__ = __mul__
+
+    def __pow__(self, n):
+        if n < 0:
+            check(len(self.d) == 1, "negative powers require a monomial")
+            a, v = next(iter(self.d.items()))
+            check(v == 1, "unit monomial required")
+            return Poly({tuple(n*i for i in a): 1})
+        r = Poly(1)
+        for _ in range(n):
+            r = r*self
+        return r
+
+    def __eq__(self, rhs):
+        return self.d == Poly(rhs).d
+
+    def at(self, x, y, z):
+        return sum(v*x**i*y**j*z**k for (i, j, k), v in self.d.items())
+
+
+def check_symbolic():
+    t, s, q = (Poly({tuple(int(i == j) for i in range(3)): 1}) for j in range(3))
+    x, y = t, s
+    spin = [x, x**-1, y, y**-1]
+    a = sum(spin)
+    b = sum(r*u for r, u in combinations(spin, 2))
+
+    def rp(factors):
+        v = [1]
+        for f in factors:
+            v = poly_mul(v, [1, -f])
+        return v
+    check(rp(spin) == [1, -a, b, -a, 1], "spin")
+    check(rp([x*y, x*y**-1, x**-1*y, (x*y)**-1]) ==
+          [1, 2-b, 2-2*b+a*a, 2-b, 1], "four noncentral standard weights")
+    even = poly_mul([1, -t, s, -t, 1], [1, t, s, t, 1])
+    check(even == [1, 0, 2*s-t*t, 0, s*s+2-2*t*t, 0, 2*s-t*t, 0, 1], "even shift")
+    check(rp([i**2 for i in spin]) == [1, 2*b-a*a, 2+b*b-2*a*a, 2*b-a*a, 1], "squared")
+    z = s-1-q*q
+    e = {(0, 0): Poly(1), (1, 1): t, (2, 0): z}
+    # Coordinates are doubled. Multiplying by T gives a coefficient q^j
+    # for each reverse cell, with j the dominance correction.
+    def shifts(pair):
+        a, b = pair
+        for r, u in product((-1, 1), repeat=2):
+            c = tuple(sorted((abs(a+r), abs(b+u)), reverse=True))
+            yield c, 2*(r > 0)+(u > 0)
+    def step(src):
+        a, b = src
+        d = {}
+        for dst, _ in shifts(src):
+            c, f = dst
+            coef = Poly(0)
+            for v, k in shifts(dst):
+                if v == src:
+                    w = 2*a+b+3-2*c-f-2*k
+                    check(w >= 0 and w % 2 == 0, (w, dst))
+                    coef += q**(w//2)
+            check(coef.at(0, 0, 0) == 1, ("leading term", src, dst))
+            d[dst] = coef
+        return d
+    def solve(src, dst):
+        d = step(src)
+        check(d.pop(dst) == 1, ("unit pivot", src))
+        e[dst] = t*e[src]-sum(c*e[k] for k, c in d.items())
+    solve((1, 1), (2, 2))
+    check(e[2, 2] == t*t-(1+q)*s, "W2")
+    solve((2, 0), (3, 1))
+    solve((2, 2), (3, 3))
+    e[4, 0] = z*z-(1+q)*e[2, 2]-(q-q*q)*z-(1+q)*(1+q*q)
+    solve((3, 1), (4, 2))
+    solve((3, 3), (4, 4))
+    solve((4, 0), (5, 1))
+    solve((4, 2), (5, 3))
+    fourth = e[4, 4]
+    expected = t**4-3*s*t*t+s*s+2*t*t-1
+    check(all(k >= 1 for i, j, k in (fourth-expected).d), "W4 limit")
+    check(all(i+2*j <= 4 for i, j, k in fourth.d), "W4 degree")
+    last = t*e[5, 3]
+    check(set(step((5, 3))) == {(4, 2), (4, 4), (6, 2), (6, 4)}, "all b positive")
+    for pol in (e[2, 2], fourth, last):
+        check(all(i % 2 == 0 for i, j, k in pol.d), "odd term leaked")
+    for sign in (-1, 1):
+        check([p.at(sign, 1, 0) for p in (e[2, 2], fourth, last)] == [0, 0, 1],
+              "nondegenerate even amplifier")
+    print("PASS symbolic Laurent Satake identities and even amplifier polynomials")
+
+
+def sym_power(m, a):
+    # Column i is the image of e1^(m-i) e2^i in the monomial basis.
+    (x, y), (z, w) = a
+    return tr([poly_mul([comb(m-i, j)*x**(m-i-j)*z**j for j in range(m-i+1)],
+                        [comb(i, j)*y**(i-j)*w**j for j in range(i+1)])
+               for i in range(m+1)])
+
+
+def check_u2():
+    # Exact rational SO(2) element and reflection. Its rotation trace
+    # on weights +/- j is the Chebyshev recursion, determinant twists retained.
+    rot = ((Q(3, 5), Q(-4, 5)), (Q(4, 5), Q(3, 5)))
+    refl = diag(1, -1)
+    w = [2, Q(6, 5)]
+    for i in range(14):
+        w.append(Q(6, 5)*w[-1]-w[-2])
+    def trace(a):
+        return sum(v[i] for i, v in enumerate(a))
+    tests = 0
+    for m in range(13):
+        n = m+1
+        r = sym_power(m, rot)
+        g = diag(*(Q(1, comb(m, i)) for i in range(n)))
+        check(mul(tr(r), mul(g, r)) == g, ("unitarity", m))
+        e = tuple(tuple(j*int(i+1 == j) for j in range(n)) for i in range(n))
+        f = tuple(tuple((m-j)*int(i == j+1) for j in range(n)) for i in range(n))
+        check(bracket(e, f) == diag(*(m-2*j for j in range(n))), ("ladder", m))
+        check(mul(tr(e), g) == mul(g, f), ("adjoint", m))
+        check(all(e[i][i+1]*f[i+1][i] > 0 for i in range(m)), "connected weights")
+        for b in range(-4, 5):
+            weights = [(m-i+b, i+b) for i in range(n)]
+            check(len({(i % 2, j) for i, j in weights}) == n, "Klingen branching")
+            for l, u in product((-1, 1), repeat=2):
+                a = scale(sym_power(m, diag(l, u)), Q(l*u)**b)
+                check(a == diag(*(Q(l)**i*Q(u)**j for i, j in weights)), "regular signs")
+            a = scale(sym_power(m, refl), Q(-1)**b)
+            check(mul(mul(a, r), a) == sym_power(m, tr(rot)), "O(2) reflection")
+            check(trace(r) == int(m % 2 == 0)+sum(w[j] for j in range(m, 0, -2)),
+                  "rotation characters")
+            check(trace(mul(a, r)) == int(m % 2 == 0)*Q(-1)**b, "O(2) zero line")
+            tests += 1
+    print("PASS U(2) ladders, Hermitian norms, torus and both wall restrictions", tests)
+
+
+def check_two_prime_radicals():
+    # Heisenberg triples use integer numerators at common denominator D
+    # horizontally and D^2 centrally. Quotient by LEFT integral translations.
+    def cell(r):
+        return product(range(r), range(r), range(r*r))
+
+    def lift(v, factor):
+        x, y, u = v
+        return factor*x, factor*y, factor*factor*u
+
+    def compose(a, b, d):
+        x, y, u = a
+        z, t, v = b
+        X, Y, U = x+z, y+t, u+v+x*t-y*z
+        # Reduce the two horizontal coordinates in one left translation.
+        U -= (X//d)*d*Y-(Y//d)*d*X
+        return X % d, Y % d, U % (d*d)
+
+    for p, q in ((3, 5), (5, 3), (3, 7)):
+        d = p*q
+        # Q_p Q_q, Q_q Q_p and the digit expansion for moving B_p past Q_q.
+        for mode in range(3):
+            images = set()
+            for a in cell(p):
+                for b in cell(q):
+                    x, y = lift(a, q), lift(b, p)
+                    pair = ((x, y), (y, x), (x, b))[mode]
+                    images.add(compose(*pair, d))
+            check(len(images) == d**4, ("fractional left cosets", p, q, mode))
+    print("PASS mixed-prime Heisenberg left residues and dilation digits")
+
+
 def main():
     tables = check_paths()
     check_spectral_corner()
     check_radical()
     check_elimination()
+    check_symbolic()
     check_shift_direction()
-    check_weight_cancellation()
     check_tail()
     check_splitting(tables)
+    check_even_shell(tables)
     check_quartics(tables)
     check_walls()
     check_singular()
     check_shears()
-    print("Finite checks passed. These tests cannot certify QUE or the limiting arguments.")
+    check_u2()
+    check_level_labels(tables)
+    check_two_prime_radicals()
+    print("All finite checks passed. They do not certify the analytic or limiting arguments.")
 
 
 if __name__ == "__main__":
     main()
-

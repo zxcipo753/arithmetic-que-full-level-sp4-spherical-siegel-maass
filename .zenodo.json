@@ -1,9 +1,10 @@
 {
-  "title": "Arithmetic quantum unique ergodicity for spherical Hecke-Maass cusp forms on Sp_4(Z)",
+  "title": "Arithmetic quantum unique ergodicity on congruence quotients of Sp_4(R) for arbitrary U(2) types",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2027-01-01",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "description": "First released on 2027-01-01 (v1.0.0 DOI: 10.5281/zenodo.25865540, original title: 'Arithmetic quantum unique ergodicity for spherical Hecke-Maass cusp forms on Sp_4(Z)'). This v1.1.0 update extends unconditional arithmetic quantum unique ergodicity (lambda = c = 1, without CAP/Ramanujan exclusions or Ratner) to arbitrary fixed congruence subgroups Gamma(N) <= H <= Sp_4(Z) and arbitrary fixed irreducible U(2) K-types (including non-spherical and holomorphic types and singular Klingen/Siegel walls), with standalone deterministic verification checks (verify.py).",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -17,25 +18,17 @@
   "contributors": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485",
-      "type": "ContactPerson"
+      "type": "ContactPerson",
+      "orcid": "0009-0009-2486-2485"
     }
   ],
-  "description": "<p>We prove arithmetic quantum unique ergodicity for spherical Siegel--Maass cusp forms on the full-level Siegel modular threefold. For every sequence of normalized joint eigenfunctions of the invariant differential operators and the Hecke algebra with Laplace eigenvalues tending to infinity, the mass measures converge to invariant probability. The ordered frame lifts have Haar limits even when the joint spectral direction approaches the Klingen or Siegel wall. We impose no bounds on the Satake parameters, so the assertion includes spherical CAP forms, in particular those of Saito--Kurokawa type. We first prove uniform tail estimates for two gaps attached to primitive lines and Lagrangians. The argument uses reciprocal Hecke recurrences and all levels of the radical projections. We then retain the Hecke equations under passage to limits and under conditioning on expanding leaf measures. Counts of returns to small flag neighborhoods give a conditional entropy bound in both time directions. Shearing and rationality reduce the remaining stabilizers to rational marks. For a splitting into symplectic planes, the Hecke equations force a divergent sum of squared norms over disjoint denominator levels.</p>",
   "access_right": "open",
   "license": "cc-by-4.0",
   "keywords": [
     "quantum unique ergodicity",
-    "Siegel modular forms",
-    "Sp(4,Z)",
-    "Hecke-Maass cusp forms",
-    "Saito-Kurokawa lifts"
-  ],
-  "related_identifiers": [
-    {
-      "identifier": "https://github.com/zxcipo753/arithmetic-que-full-level-sp4-spherical-siegel-maass",
-      "relation": "isSupplementTo",
-      "scheme": "url"
-    }
+    "Siegel-Maass cusp forms",
+    "Sp_4",
+    "congruence subgroups",
+    "K-types"
   ]
 }
